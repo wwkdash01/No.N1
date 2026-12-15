@@ -1,0 +1,27 @@
+{
+  "employee": "employee",
+  "active": 1,
+  "version": 2,
+  "works": [
+    {
+      "id": "work-dfcf654602bd30d107ce6ff6c6f8d3e8",
+      "status": "completed",
+      "run": "run-0",
+      "version": 5,
+      "round": 1,
+      "events": "1fd0c9cfccba7d02f33ce401c3a50ae9c17d6d8038dcb3be64acc0cd1bf5078e",
+      "rounds": "d12e39f5bc38e20536751009add8794e78acbd5d53e0b004f746898f5312c3ef",
+      "artifact": "f7e6089ba7a0006161a4e2ee5c2c6fcd6d716167eefcb8ef5b6af4f1f2e28049"
+    },
+    {
+      "id": "work-45365c0cbc969984634311e48695e2c1",
+      "status": "awaiting_review",
+      "run": "run-1",
+      "version": 4,
+      "round": 1,
+      "events": "a85babe787d68741a0f9d72e3432e9584f137bc0fdc9d6078035109a2b0849b2",
+      "rounds": "f8021895541153c8f243c07a363e0b4019ddeb89184b80cd5eb45fdd4a959182",
+      "artifact": "870dc5f42fd747f4ab3f62460b1aee9d0ff4c02439baea8339d418a33bb1e3ce"
+    }
+  ]
+}
