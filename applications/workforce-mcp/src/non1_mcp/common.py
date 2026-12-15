@@ -49,7 +49,9 @@ class Denied(Exception):
 def result(data, error=False):
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     value = types.CallToolResult(
-        content=[types.TextContent(type="text", text=text)], isError=error
+        content=[types.TextContent(type="text", text=text)],
+        structuredContent=None if error else data,
+        isError=error,
     )
     if len(value.model_dump_json().encode()) > 900 * 1024:
         raise Denied("RESULT_TOO_LARGE")

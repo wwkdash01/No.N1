@@ -3,9 +3,11 @@ import json
 import time
 import unittest
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 import test_work_api as fixtures
+from jsonschema import Draft202012Validator
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from non1_mcp.server import create_app
@@ -84,11 +86,18 @@ class Harness(unittest.IsolatedAsyncioTestCase):
 
     async def call(self, name, values=None, error=None):
         reply = await self.session_client.call_tool("non1_" + name, values or {})
+        schema = json.loads(
+            (Path(__file__).parents[1] / "result.schema.json").read_text()
+        )
+        Draft202012Validator(schema).validate(
+            reply.model_dump(by_alias=True, exclude_none=True)
+        )
         raw = reply.content[0].text
         self.assertNotIn("xxxxxx", raw)
         self.assertNotIn("client-admin", raw)
         self.assertEqual(reply.isError, bool(error), raw)
         data = json.loads(raw)
+        self.assertEqual(reply.structuredContent, None if error else data)
         if error:
             self.assertEqual(data["error"], error)
         return data
