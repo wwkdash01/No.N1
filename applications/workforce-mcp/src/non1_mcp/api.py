@@ -62,7 +62,7 @@ async def execute(binding, name, args, check, transport):
     async with httpx.AsyncClient(
         base_url=url.rstrip("/") + "/api/v1/",
         transport=transport,
-        headers={"Authorization": "Bearer " + token},
+        headers={"Authorization": "Bearer " + token} if token else {},
         trust_env=False,
         follow_redirects=False,
         timeout=15,

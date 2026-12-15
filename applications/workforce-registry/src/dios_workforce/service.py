@@ -99,8 +99,15 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
         async def auth_mode():
             return dict(enabled=False, authenticated=False)
 
+    if config.get('workforce_oauth') is not None:
+        check(oidc is not None,'OIDC_REQUIRED')
+        from non1_mcp.oauth import install as install_mcp
+        install_mcp(app,oidc,config['workforce_oauth'])
+
     @app.middleware('http')
     async def boundary(request,call_next):
+        if request.url.path=='/mcp' and config.get('workforce_oauth') is not None:
+            return await call_next(request)
         if request.method not in ('GET','HEAD'):
             origin=request.headers.get('origin')
             allowed_origins = config.get('allowed_origins', []) + ([oidc.public_url] if oidc else [])
@@ -137,6 +144,11 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
 
     async def actor(request:Request):
         auth=request.headers.get('authorization','')
+        delegate=request.scope.get('workforce_delegate')
+        if oidc and delegate and delegate[0] is oidc:
+            operator=oidc.operator(delegate[1])
+            if not operator or operator['id']!=delegate[2]:raise HTTPException(403,'IDENTITY_CHANGED')
+            return Caller(await directory_actor(operator),request.method not in ('GET','HEAD'))
         if not auth and oidc:
             operator, _ = await oidc.authenticate(request)
             return Caller(await directory_actor(operator),request.method not in ('GET','HEAD'))
