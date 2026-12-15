@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useEffectEvent,useRef,useState} from 'react';
 import DetailTabs from '../../components/DetailTabs';
 import Drawer from '../../components/Drawer';
 import EmptyState from '../../components/EmptyState';
@@ -23,7 +23,7 @@ type Listing={items:Work[];total:number;offset:number;limit:number};
 const states:Record<string,[string,string]>={draft:['待分派','Unassigned'],assigned:['已分派','Assigned'],dispatching:['提交待对账','Submission pending'],in_progress:['执行中','In progress'],awaiting_review:['待确认','Awaiting confirmation'],changes_requested:['需返工','Changes requested'],completed:['已完成','Completed'],execution_failed:['执行失败','Execution failed'],takeover_pending:['接管待确认','Takeover pending'],awaiting_human:['等待人工处理','Awaiting human'],unknown:['未知状态','Unknown state']};
 const messages:Record<string,string>={QUESTION_NOT_CURRENT:'问题已失效，请重新查询。',QUESTION_REPLY_CONFLICT:'回复与原请求不符，请核对问题和内容。',QUESTION_REPLY_DENIED:'执行服务未授权本次回复。',QUESTION_RECEIPT_MISMATCH:'尚未取得有效回执，请按原内容重试。',WORK_ITEM_VERSION_CONFLICT:'工作版本已变化，请核对最新轮次和成果。',DECISION_CONFLICT:'本轮已有验收决定，请核对历史记录。',REWORK_IDEMPOTENCY_CONFLICT:'本次返工已提交，请核对最新轮次与目标。',REVIEW_EVIDENCE_CHANGED:'成果已变更，请更新执行状态并重新核对。',ADMIN_REQUIRED:'当前身份无权操作此工作。',DEPARTMENT_ACCESS_DENIED:'当前身份无权操作此部门的工作。',WORK_DEPARTMENT_MISMATCH:'请选择工作所属部门的员工。',EMPLOYEE_NOT_ACTIVE:'请先启用该数字员工。',UPSTREAM_UNCONFIRMED:'执行服务暂时不可达，保留最近已确认的状态。',ARTIFACT_INTEGRITY_FAILED:'成果校验未通过，工作尚未完成。',RESULT_EVIDENCE_REQUIRED:'执行已结束，但尚未取得可校验的成果。',EMPLOYEE_PUBLICATION_CHANGED:'员工配置已变化，请重新分派后提交。',LEGACY_WORK_READ_ONLY:'历史工作保留原有操作方式，此处提供查询。'};
 
-export default function WorkPanel({dispatchAllowed,api,en,admin,employees,departments,refreshSignal}:{dispatchAllowed:boolean;api:Api;en:boolean;admin:boolean;employees:Employee[];departments:Department[];refreshSignal:unknown}){
+export default function WorkPanel({events,dispatchAllowed,api,en,admin,employees,departments,refreshSignal}:{events:boolean;dispatchAllowed:boolean;api:Api;en:boolean;admin:boolean;employees:Employee[];departments:Department[];refreshSignal:unknown}){
   const t=(cn:string,english:string)=>en?english:cn;
   const [list,setList]=useState<Listing>({items:[],total:0,offset:0,limit:50});
   const [inbox,setInbox]=useState(false);
@@ -33,6 +33,97 @@ export default function WorkPanel({dispatchAllowed,api,en,admin,employees,depart
   const [key,setKey]=useState(()=>crypto.randomUUID());const [dirty,setDirty]=useState(false);
   const load=useCallback(async()=>setList(await api<Listing>('/work-items'+(query?'?'+query:''))),[api,query]);
   useEffect(()=>{let live=true;void api<Listing>('/work-items'+(query?'?'+query:'')).then(x=>{if(live)setList(x);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[api,query,refreshSignal]);
+  const [link]=useState(()=>new URLSearchParams(location.search));
+  const page=link.get('follow')||'';
+  const round=link.get('round');
+  const refreshVisible=useEffectEvent(async()=>{
+    try{
+      await load();
+      if(detail&&!dirty&&!busy){
+        const id=detail.work_item.id;
+        const next=await api<Detail>('/work-items/'+id);
+        setDetail(current=>current?.work_item.id===id&&current.work_item.version<next.work_item.version?next:current);
+      }
+    }catch(e){
+      setDetail(null);
+      setError(e instanceof Error?e.message:'SERVICE_UNAVAILABLE');
+    }
+  });
+  useEffect(()=>{
+    let live=true;
+    const id=link.get('work_id');
+    if(id&&/^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,199}$/.test(id)&&!page){
+      void api<Detail>('/work-items/'+id).then(result=>{
+        if(!live)return;
+        if(round&&!result.rounds.some(r=>String(r.round_number)===round))throw Error('WORK_ROUND_NOT_FOUND');
+        setDetail(result);
+        if(round)requestAnimationFrame(()=>document.getElementById('round-'+round)?.scrollIntoView({block:'center'}));
+      }).catch(e=>{if(live)setError(e.message);});
+    }
+    return ()=>{live=false;};
+  },[api,link,page,round]);
+  const prepare=useEffectEvent(async(event:MessageEvent,stream:EventSource)=>{
+    const {ticket,values}=JSON.parse(event.data);
+    const receipt='/work-events/'+page;
+    if(busy||dirty||creating||detail||!admin){
+      await api(receipt,{ticket,values:null}).catch(()=>setError('PAGE_VALUE_CONFLICT'));
+      return;
+    }
+    setBusy(true);
+    try{
+      if(values.work_id){
+        const current=await api<Detail>('/work-items/'+values.work_id);
+        if(current.work_item.version!==values.expected_version||current.work_item.read_only)throw Error('WORK_ITEM_VERSION_CONFLICT');
+        setDetail(current);
+      }else{
+        setKey(values.key);
+        setCreating(true);
+      }
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(stream.readyState!==EventSource.OPEN)return;
+      const form=document.getElementById(values.work_id?'assign-work':'create-work') as HTMLFormElement|null;
+      if(!form)throw Error('PAGE_VALUE_CONFLICT');
+      const final:Record<string,unknown>=values.work_id?{work_id:form.dataset.work,expected_version:Number(form.dataset.version)}:{key:form.dataset.key};
+      for(const [name,input] of Object.entries(values)){
+        if(name in final)continue;
+        const control=form.elements.namedItem(name) as HTMLInputElement;
+        control.value=String(input);
+        final[name]=control.value;
+      }
+      if(!values.work_id){
+        const completion=form.elements.namedItem('completion') as HTMLSelectElement;
+        completion.value='manual';
+      }
+      form.scrollIntoView({block:'center'});
+      await new Promise(resolve=>setTimeout(resolve,350));
+      if(stream.readyState!==EventSource.OPEN)return;
+      for(const name in final){
+        const control=form.elements.namedItem(name) as HTMLInputElement|null;
+        if(control)final[name]=control.value;
+      }
+      if(!form.isConnected||(!values.work_id&&(form.elements.namedItem('completion') as HTMLSelectElement).value!=='manual'))throw Error('PAGE_VALUE_CONFLICT');
+      await api(receipt,{ticket,values:final});
+    }catch(e){
+      await api(receipt,{ticket,values:null}).catch(()=>{});
+      setError(e instanceof Error?e.message:'PAGE_VALUE_CONFLICT');
+    }
+  });
+  useEffect(()=>{
+    if(!events||page&&!/^[a-zA-Z0-9_-]{16,96}$/.test(page))return;
+    const source=new EventSource(import.meta.env.BASE_URL+'api/v1/work-events'+(page?'?page='+page:''));
+    source.addEventListener('change',()=>void refreshVisible());
+    source.addEventListener('intent',e=>void prepare(e,source));
+    source.addEventListener('denied',()=>{source.close();setDetail(null);setCreating(false);setBusy(false);setError('NO_APPLICATION_ACCESS');});
+    source.addEventListener('receipt',e=>{
+      source.close();setCreating(false);setBusy(false);
+      const {work_id}=JSON.parse(e.data);
+      if(!work_id){setDetail(null);setError('PAGE_CALL_UNCONFIRMED');return;}
+      void api<Detail>('/work-items/'+work_id).then(setDetail).catch(e=>setError(e.message));
+      void refreshVisible();
+    });
+    source.onerror=()=>{if(page){source.close();setCreating(false);setDetail(null);setBusy(false);setError('PAGE_DISCONNECTED');}};
+    return ()=>source.close();
+  },[api,events,page]);
   const label=(s:string)=>states[s]?.[en?1:0]||s;
   const active=employees.filter(e=>e.state==='active');
   async function perform(fn:()=>Promise<void>){if(busy)return;setBusy(true);setError('');try{await fn();await load();}catch(e){setError(e instanceof Error?e.message:'SERVICE_UNAVAILABLE');}finally{setBusy(false);}}
@@ -85,14 +176,14 @@ export default function WorkPanel({dispatchAllowed,api,en,admin,employees,depart
     </article>)}</div>}
     {list.total>list.limit&&<div className="non1-actions"><button disabled={!list.offset} onClick={()=>{const p=new URLSearchParams(query);p.set('offset',String(Math.max(0,list.offset-list.limit)));setQuery(p.toString());}}>{t('上一页','Previous')}</button><span>{list.offset+1}–{Math.min(list.offset+list.limit,list.total)}</span><button disabled={list.offset+list.limit>=list.total} onClick={()=>{const p=new URLSearchParams(query);p.set('offset',String(list.offset+list.limit));setQuery(p.toString());}}>{t('下一页','Next')}</button></div>}
     {creating&&<Drawer title={t('新建工作','New work')} closeLabel={t('关闭','Close')} busy={busy} onClose={close} footer={<><button disabled={busy} onClick={close}>{t('取消','Cancel')}</button><button className="wb-primary" type="submit" form="create-work" disabled={busy}>{t('创建','Create')}</button></>}>
-      {alert}<form id="create-work" className="non1-form" onChange={()=>setDirty(true)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const due=String(f.get('due_at')||'');void perform(async()=>{const result=await api<Detail>('/work-items',{key,title:f.get('title'),goal:f.get('goal'),department_id:f.get('department_id'),work_type:f.get('work_type'),sample:f.get('sample'),completion:f.get('completion'),due_at:due?new Date(due).toISOString():null});setCreating(false);setDirty(false);setDetail(result);setDetailTab('work');});}}><fieldset disabled={busy}>
+      {alert}<form id="create-work" data-key={key} className="non1-form" onChange={()=>setDirty(true)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const due=String(f.get('due_at')||'');void perform(async()=>{const result=await api<Detail>('/work-items',{key,title:f.get('title'),goal:f.get('goal'),department_id:f.get('department_id'),work_type:f.get('work_type'),sample:f.get('sample'),completion:f.get('completion'),due_at:due?new Date(due).toISOString():null});setCreating(false);setDirty(false);setDetail(result);setDetailTab('work');});}}><fieldset disabled={busy}>
         <label>{t('工作标题','Title')}<input name="title" required maxLength={500}/></label>
         <label>{t('工作目标','Goal')}<textarea name="goal" required maxLength={8000} rows={4}/></label>
         <label>{t('所属部门','Department')}<select name="department_id" required><option value="">{t('选择部门','Select department')}</option>{departments.filter(d=>d.active&&d.can_manage!==false).map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select></label>
         <label>{t('工作类型','Work type')}<input name="work_type" required maxLength={120} placeholder={t('员工已配置的工作类型','A configured employee work type')}/></label>
         <label>{t('登记输入引用','Registered input reference')}<input name="sample" required maxLength={120}/></label><small className="wb-muted">{t('填写执行服务中已登记的输入编号。','Use an input ID registered with the execution service.')}</small>
         <label>{t('完成条件','Completion condition')}<select name="completion"><option value="result">{t('成果校验通过后完成','Complete after result verification')}</option><option value="manual">{t('成果需要人工确认','Require human confirmation')}</option></select></label>
-        <label>{t('期望完成时间（可选）','Due date (optional)')}<input name="due_at" type="datetime-local"/></label>
+        <label>{t('期望完成时间（可选）','Due date (optional)')}<input name="due_at" type={page?"text":"datetime-local"}/></label>
       </fieldset></form>
     </Drawer>}
     {row&&detail&&<Drawer title={row.specification.title} closeLabel={t('关闭','Close')} busy={busy} onClose={close} footer={<>
@@ -127,12 +218,12 @@ export default function WorkPanel({dispatchAllowed,api,en,admin,employees,depart
       <div hidden={detailTab!=='work'}><section className="work-summary"><p><strong>{label(row.status)}</strong> · {t('第','Round ')}{row.round_number}{t('轮','')}</p><p>{row.round_goal||row.specification.goal}</p><dl><dt>{t('工作编号','Work ID')}</dt><dd>{row.id}</dd><dt>{t('数字员工','Employee')}</dt><dd>{employees.find(e=>e.id===row.employee)?.definition.name||row.employee||t('尚未分派','Unassigned')}</dd><dt>{t('登记输入','Registered input')}</dt><dd>{row.specification.sample}</dd><dt>{t('完成条件','Completion condition')}</dt><dd>{row.metadata?.completion==='result'?t('成果校验通过','Verified result'):row.metadata?.completion==='manual'?t('人工确认','Human confirmation'):t('沿用历史配置','Historical configuration')}</dd><dt>{t('期望完成时间','Due date')}</dt><dd>{row.metadata?.due_at?new Date(row.metadata.due_at).toLocaleString():t('未设置','Not set')}</dd><dt>{t('最近观测','Last observation')}</dt><dd>{when(row.metadata?.observed_at)}</dd></dl>{row.metadata?.observation_error&&<p role="status">{t('观测过期，当前展示最近已确认状态。','Observation is stale. Showing the last confirmed state.')}</p>}</section>
       <WorkSpaces api={api} en={en} workId={row.id}/>{row.read_only&&<p className="wb-muted">{t('此处仅可查看工作和成果。','This work and its results are read-only here.')}</p>}
       {admin&&!row.read_only&&<section className="work-operations">
-        {['created','bound'].includes(row.state)&&<form className="non1-form" onSubmit={e=>{e.preventDefault();void act('assign',{employee:new FormData(e.currentTarget).get('employee')});}}><label>{t('分派员工','Assign employee')}<select key={row.version} name="employee" required defaultValue={row.employee||''}><option value="">{t('选择已启用员工','Choose an active employee')}</option>{active.filter(e=>e.assignment.department_id===row.metadata?.department_id).map(e=><option key={e.id} value={e.id}>{e.definition.name}</option>)}</select></label><button disabled={busy}>{t('保存分派','Save assignment')}</button>{active.length===0&&<small>{t('请先在数字员工页面完成启用。','Activate a digital employee first.')}</small>}</form>}
+        {['created','bound'].includes(row.state)&&<form id="assign-work" data-work={row.id} data-version={row.version} className="non1-form" onSubmit={e=>{e.preventDefault();void act('assign',{employee:new FormData(e.currentTarget).get('employee')});}}><label>{t('分派员工','Assign employee')}<select disabled={busy} key={row.version} name="employee" required defaultValue={row.employee||''}><option value="">{t('选择已启用员工','Choose an active employee')}</option>{active.filter(e=>e.assignment.department_id===row.metadata?.department_id).map(e=><option key={e.id} value={e.id}>{e.definition.name}</option>)}</select></label><button disabled={busy}>{t('保存分派','Save assignment')}</button>{active.length===0&&<small>{t('请先在数字员工页面完成启用。','Activate a digital employee first.')}</small>}</form>}
         {['bound','dispatching'].includes(row.state)&&<button className="wb-primary" disabled={busy||!dispatchAllowed} title={dispatchAllowed?'':t('需要独立执行许可','Dispatch grant required')} onClick={()=>void act('dispatch')}>{row.state==='dispatching'?t('继续提交对账','Reconcile submission'):t('开始执行','Start execution')}</button>}
         {['running','awaiting_confirmation','execution_failed'].includes(row.state)&&<button disabled={busy} onClick={()=>void act('refresh')}>{t('更新执行状态','Update execution state')}</button>}
         {row.state==='execution_failed'&&<form className="non1-form" onChange={()=>setDirty(true)} onSubmit={e=>{e.preventDefault();void act('retry',{key:`round-${row.round_number+1}-v${row.version}`,goal:new FormData(e.currentTarget).get('goal')});}}><label>{t('重试目标','Retry goal')}<textarea name="goal" required maxLength={8000}/></label><button disabled={busy}>{t('创建下一轮','Create next round')}</button></form>}
       </section>}
-      <WorkKnowledge api={api} en={en} workId={row.id} admin={admin&&!row.read_only} runId={row.run_id}/><section className="work-history"><h3>{t('执行与成果历史','Execution and result history')}</h3>{detail.rounds.map(r=><article key={r.round_number}><h4>{t('第','Round ')}{r.round_number}{t('轮','')} · {label(r.status)}</h4><p>{r.round_goal||r.specification.goal}</p><code>{r.run_id||t('尚未执行','Not dispatched')}</code>{r.decision&&<p>{r.decision.mode==='result'?t('成果已校验，满足完成条件。','Result verified; completion condition met.'):<>{r.decision.decision==='accept'?t('通过','Accepted'):t('退回','Returned')} · {r.decision.note} · {r.decision.actor||t('历史确认','Historical decision')}</>}</p>}{r.evidence?.artifacts.map(a=><div className="work-artifact" key={a.id}><button disabled={busy} onClick={()=>void perform(async()=>{const blob=await api<Blob>(`/work-items/${row.id}/rounds/${r.round_number}/artifacts/${encodeURIComponent(a.id)}`);const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=a.id+'.bin';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);})}>{t('下载成果','Download result')} · {a.id}</button><small>{a.size} B · SHA-256 {a.digest}</small></div>)}</article>)}</section>
+      <WorkKnowledge api={api} en={en} workId={row.id} admin={admin&&!row.read_only} runId={row.run_id}/><section className="work-history"><h3>{t('执行与成果历史','Execution and result history')}</h3>{detail.rounds.map(r=><article id={"round-"+r.round_number} className={String(r.round_number)===round?"linked-round":""} key={r.round_number}><h4>{t('第','Round ')}{r.round_number}{t('轮','')} · {label(r.status)}</h4><p>{r.round_goal||r.specification.goal}</p><code>{r.run_id||t('尚未执行','Not dispatched')}</code>{r.decision&&<p>{r.decision.mode==='result'?t('成果已校验，满足完成条件。','Result verified; completion condition met.'):<>{r.decision.decision==='accept'?t('通过','Accepted'):t('退回','Returned')} · {r.decision.note} · {r.decision.actor||t('历史确认','Historical decision')}</>}</p>}{r.evidence?.artifacts.map(a=><div className="work-artifact" key={a.id}><button disabled={busy} onClick={()=>void perform(async()=>{const blob=await api<Blob>(`/work-items/${row.id}/rounds/${r.round_number}/artifacts/${encodeURIComponent(a.id)}`);const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=a.id+'.bin';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);})}>{t('下载成果','Download result')} · {a.id}</button><small>{a.size} B · SHA-256 {a.digest}</small></div>)}</article>)}</section>
       {step&&<form ref={reviewRef} tabIndex={-1} aria-label={step==='confirm'?t('本轮验收','Current review'):t('准备返工','Prepare revision')} key={`${row.id}-${row.round_number}-${row.version}`} className="non1-form work-review" onChange={()=>setDirty(true)} onSubmit={e=>{
         e.preventDefault();
         const data=new FormData(e.currentTarget);

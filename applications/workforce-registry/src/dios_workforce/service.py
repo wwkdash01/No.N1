@@ -99,11 +99,6 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
         async def auth_mode():
             return dict(enabled=False, authenticated=False)
 
-    if config.get('workforce_oauth') is not None:
-        check(oidc is not None,'OIDC_REQUIRED')
-        from non1_mcp.oauth import install as install_mcp
-        install_mcp(app,oidc,config['workforce_oauth'])
-
     @app.middleware('http')
     async def boundary(request,call_next):
         if request.url.path=='/mcp' and config.get('workforce_oauth') is not None:
@@ -148,7 +143,9 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
         if oidc and delegate and delegate[0] is oidc:
             operator=oidc.operator(delegate[1])
             if not operator or operator['id']!=delegate[2]:raise HTTPException(403,'IDENTITY_CHANGED')
-            return Caller(await directory_actor(operator),request.method not in ('GET','HEAD'))
+            caller=Caller(await directory_actor(operator),request.method not in ('GET','HEAD'))
+            caller.guard=request.scope.get('workforce_guard')
+            return caller
         if not auth and oidc:
             operator, _ = await oidc.authenticate(request)
             return Caller(await directory_actor(operator),request.method not in ('GET','HEAD'))
@@ -201,8 +198,15 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
                 if writing and effective['role']!='admin':raise AccessDenied('ADMIN_REQUIRED')
                 access=Access(effective,write=writing)
                 access.dispatch_allowed=authorization.dispatch_access(operator,not oidc)['enabled']
+                if getattr(who,'guard',None):who.guard()
                 yield r,organization,access
             finally:r.close()
+
+    if config.get('workforce_oauth') is not None:
+        check(oidc is not None,'OIDC_REQUIRED')
+        from non1_mcp.oauth import install as install_mcp
+        from non1_mcp.follow import Follow
+        install_mcp(app,oidc,config['workforce_oauth'],Follow(app,oidc,actor,state,Caller))
 
     def client(account):
         check(account in config['accounts'],'ACCOUNT_NOT_AVAILABLE')
@@ -230,7 +234,7 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
             employee_ids=[x['id'] for x in employees]
             root=o.root()
             return dict(organization=root['name'] if root else '',organization_root=root,actor=who,role=access.role,
-                access=dict(dispatch_allowed=access.dispatch_allowed,department_ids=access.departments,write_department_ids=access.write_departments,manage_hierarchy=access.manage_hierarchy,sources=access.sources),
+                access=dict(work_events=config.get('workforce_oauth') is not None,dispatch_allowed=access.dispatch_allowed,department_ids=access.departments,write_department_ids=access.write_departments,manage_hierarchy=access.manage_hierarchy,sources=access.sources),
                 departments=departments,members=members,employees=employees,
                 employee_drafts=[d for d in o.employee_drafts() if (access.departments is None if d['department_id'] is None else access.allows(d['department_id']))],
                 deleted_departments=[dict(x,parent_id=x['parent_id'] if access.allows(x['parent_id']) else None,leader_id=None) for x in all_departments if x['deleted_at']] if access.manage_hierarchy else [],

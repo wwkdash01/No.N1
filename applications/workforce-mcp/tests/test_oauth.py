@@ -43,8 +43,8 @@ class OAuthTests(Harness):
         self.values = dict(key="demo", title="Review", goal="Review data", department_id=f.dep,
                            work_type="review", sample="first-item")
 
-    async def connect(self, stack):
-        self.http.headers["Authorization"] = "Bearer opaque-token"
+    async def connect(self, stack, token="opaque-token"):
+        self.http.headers["Authorization"] = "Bearer "+token
         r,w,_ = await stack.enter_async_context(streamable_http_client(self.origin+"/mcp",http_client=self.http))
         self.session_client = await stack.enter_async_context(ClientSession(r,w))
         await self.session_client.initialize()
@@ -62,6 +62,21 @@ class OAuthTests(Harness):
                             ({"scope":"openid"},403),(None,503)]:
             self.claims = dict(initial, **change) if change else None
             self.assertEqual((await self.http.post("/mcp")).status_code,code)
+
+    async def test_expanded_keycloak_introspection(self):
+        import base64
+        import json
+        self.claims["aud"] = [self.url,"https://other.example/mcp"]
+        for aud, status in [("https://other.example/mcp",401),(self.claims["aud"],401),(self.url,200)]:
+            payload = json.dumps(dict(self.claims,aud=aud)).encode()
+            token = "header."+base64.urlsafe_b64encode(payload).decode().rstrip("=")+".signature"
+            if status==401:
+                r = await self.http.post("/mcp",headers={"Authorization":"Bearer "+token})
+                self.assertEqual(r.status_code,status)
+            else:
+                async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
+                    await self.connect(stack,token)
+                    await self.call("list_work")
 
     async def test_work(self):
         async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
@@ -84,3 +99,88 @@ class OAuthTests(Harness):
         self.claims["scope"] += " non1.dispatch"
         await self.call("dispatch_work",args,"DISPATCH_GRANT_REQUIRED")
         self.assertFalse(self.f.runtime.runs)
+
+    async def test_follow(self):
+        import asyncio
+        import json
+        from starlette.requests import Request
+
+        handler = next(r.endpoint for r in self.app.routes if getattr(r,"path",None)=="/api/v1/work-events")
+        broker = handler.__self__
+        login = broker.oidc
+        cookie = login.store.put("session",dict(actor="admin",idle_expires_at=time.time()+60),time.time()+60)
+        async def authenticate(request):
+            return self.f.config["operators"][0],{}
+        self.enterContext(patch.object(login,"authenticate",authenticate))
+        headers = {"cookie":"non1_session="+cookie}
+        request = Request({"type":"http","method":"GET","headers":[(b"cookie",headers["cookie"].encode())]})
+        async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
+            await self.connect(stack)
+            browser = await stack.enter_async_context(httpx.AsyncClient(
+                base_url=self.origin,transport=httpx.ASGITransport(app=self.app),headers=headers))
+            for i,mode in enumerate(("changed","disconnect","revoked","create","assign")):
+                page = "unique-page-call-"+str(i)
+                self.http.headers["x-workbench-page-call"] = page
+                endpoint = "/api/v1/work-events/"+page
+                stream = (await handler(request,page)).body_iterator
+                if i%2:
+                    self.assertIn("alive",await anext(stream))
+                name = "assign_work" if mode=="assign" else "create_work"
+                args = (dict(employee="employee",work_id=row["id"],expected_version=row["version"])
+                        if mode=="assign" else self.values)
+                expected = {"changed":"PAGE_VALUE_CONFLICT","disconnect":"PAGE_DISCONNECTED",
+                            "revoked":"INVALID_TOKEN"}.get(mode)
+                task = asyncio.create_task(self.call(name,args,expected))
+                async with asyncio.timeout(3):
+                    while True:
+                        event = await anext(stream)
+                        if "event: intent" in event:
+                            break
+                body = json.loads(event.split("data: ")[1])
+                bad = await browser.post(endpoint,json=dict(body,ticket="wrong"))
+                self.assertEqual(bad.status_code,409)
+                if mode=="disconnect":
+                    await stream.aclose()
+                else:
+                    if mode=="changed":
+                        body["values"]["title"]="edited"
+                    if mode=="revoked":
+                        self.claims["active"]=False
+                    res = await browser.post(endpoint,json=body)
+                    self.assertEqual(res.status_code,409 if mode=="changed" else 200)
+                    self.assertEqual((await browser.post(endpoint,json=body)).status_code,409)
+                result = await task
+                await stream.aclose()
+                self.claims["active"]=True
+                receipt = (await browser.get(endpoint)).json()
+                self.assertEqual(receipt["status"], "unconfirmed" if expected else "committed")
+                if not expected:
+                    row = result["work_item"]
+                    self.assertEqual(receipt["work_id"],row["id"])
+                    if mode=="create":
+                        await self.call(name,args,"PAGE_CALL_ALREADY_USED")
+                self.http.headers.pop("x-workbench-page-call")
+                self.assertEqual((await self.call("list_work"))["total"],0 if expected else 1)
+            self.assertEqual(row["employee"],"employee")
+            self.assertFalse(self.f.runtime.runs)
+
+    async def test_timeout_and_cancellation_are_not_direct_writes(self):
+        import asyncio
+        from non1_mcp.common import Denied
+        from unittest.mock import AsyncMock
+        broker = next(r.endpoint.__self__ for r in self.app.routes if getattr(r,"path",None)=="/api/v1/work-events")
+        submit = AsyncMock()
+        async def run(page,seconds):
+            return await broker.run(page,("admin","sub-admin","test",set()),"non1_create_work",
+                                    self.values,submit,time.monotonic()+seconds)
+        with self.assertRaises(Denied) as timeout:
+            await run("timeout-page-call",0.03)
+        self.assertEqual(timeout.exception.data["error"],"PAGE_TIMEOUT")
+        task = asyncio.create_task(run("cancelled-page-call",12))
+        await asyncio.sleep(0.02)
+        self.assertIn("cancelled-page-call",broker.pending)
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertFalse(broker.pending)
+        submit.assert_not_awaited()

@@ -1,4 +1,6 @@
 """Keycloak protected resource hosted inside the workforce ASGI service."""
+import base64
+import json
 import time
 from contextlib import asynccontextmanager
 from urllib.parse import quote_plus, urlsplit
@@ -60,6 +62,18 @@ class Resource:
         client = doc.get("client_id")
         expiry = doc.get("exp")
         sub = doc.get("sub")
+        # Keycloak can expand audience mappers again during introspection.
+        # Bind to the active token's original resource as well, never to the
+        # widened list alone. Opaque tokens must introspect to one resource.
+        if isinstance(audience, list) and len(audience)>1 and self.url in audience:
+            try:
+                _,payload,_ = token.split(".")
+                claims = json.loads(base64.urlsafe_b64decode(payload+"="*(-len(payload)%4)))
+                if not isinstance(claims,dict) or claims.get("sub")!=sub or claims.get("iss")!=self.oidc.issuer:
+                    raise Denied("INVALID_TOKEN",401)
+                audience = claims["aud"]
+            except (ValueError,KeyError):
+                raise Denied("INVALID_TOKEN",401) from None
         if not (doc.get("active") is True and doc.get("iss") == self.oidc.issuer
                 and (audience == self.url or audience == [self.url])
                 and type(expiry) in (int, float) and time.time() < expiry < float("inf")
@@ -79,7 +93,7 @@ class Resource:
                                  scopes_supported=SCOPES, bearer_methods_supported=["header"]))
 
 
-def install(app, oidc, config):
+def install(app, oidc, config, follow):
     resource = Resource(oidc, config)
     server = Server(NAME, version="0.1.0")
 
@@ -99,18 +113,31 @@ def install(app, oidc, config):
                 required = "non1.dispatch" if name == "non1_dispatch_work" else "non1.write"
                 if required not in scopes:
                     raise Denied("INSUFFICIENT_SCOPE", 403)
-            if request.headers.getlist("x-workbench-page-call"):
-                raise Denied("FOLLOW_NOT_AVAILABLE")
+            pages = request.headers.getlist("x-workbench-page-call")
+            if pages and (client not in resource.follow or len(pages)!=1):
+                raise Denied("INVALID_PAGE_CALL")
+            item = None
 
             async def domain(scope, receive, send):
                 if await resource.inspect(token) != identity:
                     raise Denied("IDENTITY_CHANGED")
                 scope["workforce_delegate"] = (oidc, sub, actor)
+                if item and scope["method"] == "POST":
+                    scope["workforce_guard"] = lambda: follow.guard(item)
                 await app(scope, receive, send)
 
             binding = (oidc.public_url, {"actor": actor}, None)
-            data = await execute(binding, name, dict(arguments), lambda: None,
-                                 httpx.ASGITransport(app=domain))
+            async def submit(intent):
+                nonlocal item
+                item = intent
+                return await execute(binding, name, dict(arguments), lambda: None,
+                                     httpx.ASGITransport(app=domain))
+
+            if pages:
+                data = await follow.run(pages[0],identity,name,arguments,submit,
+                                        request.scope["workforce_deadline"])
+            else:
+                data = await submit(None)
             return result(data)
         except Denied as exc:
             return result(exc.data, True)
@@ -129,6 +156,7 @@ def install(app, oidc, config):
     class Endpoint:
         async def __call__(self, scope, receive, send):
             try:
+                scope["workforce_deadline"] = time.monotonic() + 12
                 (header,) = Request(scope).headers.getlist("authorization")
                 scheme, token = header.split()
                 if scheme.lower() != "bearer":
