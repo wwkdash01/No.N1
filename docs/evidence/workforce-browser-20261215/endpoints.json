@@ -1,0 +1,812 @@
+{
+  "version": "41a8499a3d5b939024da085317f1dfed9ba1f481",
+  "branch": "docs/index-capability-plan-32",
+  "repository": "HQIT/No.N1",
+  "review": "2026-12-15",
+  "basis": "author snapshot / source + isolated browser + upstream fixtures",
+  "verdict": "partial",
+  "product_acceptance": "pending",
+  "route_declarations": 82,
+  "groups": 10,
+  "by_category": {
+    "待实测": 46,
+    "系统／协议": 1,
+    "OIDC 未验": 1,
+    "页面已请求": 20,
+    "核对等价操作": 1,
+    "模拟执行端": 5,
+    "未见操作": 8
+  },
+  "details": [
+    {
+      "group": "WN01",
+      "method": "GET",
+      "path": "/api/v1/auth/login",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/oidc.py#L287",
+      "handler": "login",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "GET",
+      "path": "/api/v1/auth/callback",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/oidc.py#L304",
+      "handler": "callback",
+      "state": "系统／协议",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/oidc.py#L344",
+      "handler": "session",
+      "state": "OIDC 未验",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/auth/activity",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/oidc.py#L358",
+      "handler": "activity",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/oidc.py#L363",
+      "handler": "logout",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "GET",
+      "path": "/api/v1/state",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L195",
+      "handler": "snapshot",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN01",
+      "method": "PUT",
+      "path": "/api/v1/organization",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L260",
+      "handler": "organization_settings",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/departments",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L266",
+      "handler": "department",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN01",
+      "method": "PUT",
+      "path": "/api/v1/departments/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L271",
+      "handler": "department_update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/members",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L276",
+      "handler": "member",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN01",
+      "method": "PUT",
+      "path": "/api/v1/members/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L282",
+      "handler": "member_update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "DELETE",
+      "path": "/api/v1/departments/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L290",
+      "handler": "delete_department",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/departments/{id}/restore",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L296",
+      "handler": "restore_department",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "DELETE",
+      "path": "/api/v1/members/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L302",
+      "handler": "delete_member",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "POST",
+      "path": "/api/v1/members/{id}/restore",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L308",
+      "handler": "restore_member",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN01",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L98",
+      "handler": "auth_mode",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN02",
+      "method": "GET",
+      "path": "/api/v1/authorization",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L32",
+      "handler": "view",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN02",
+      "method": "POST",
+      "path": "/api/v1/authorization/groups",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L37",
+      "handler": "group",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN02",
+      "method": "PUT",
+      "path": "/api/v1/authorization/groups/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L42",
+      "handler": "group_update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "PUT",
+      "path": "/api/v1/authorization/groups/{id}/grants",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L47",
+      "handler": "grants",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "PUT",
+      "path": "/api/v1/authorization/operators/{id}/member",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L52",
+      "handler": "binding",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "PUT",
+      "path": "/api/v1/members/{id}/jobs",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/authorization_api.py#L57",
+      "handler": "jobs",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "GET",
+      "path": "/api/v1/directory/sources",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L226",
+      "handler": "directory_sources",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN02",
+      "method": "POST",
+      "path": "/api/v1/directory/{source}/preview",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L233",
+      "handler": "directory_preview",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "GET",
+      "path": "/api/v1/directory/plans/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L242",
+      "handler": "directory_plan",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN02",
+      "method": "POST",
+      "path": "/api/v1/directory/plans/{id}/apply",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L248",
+      "handler": "directory_apply",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN03",
+      "method": "POST",
+      "path": "/api/v1/jobs",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/jobs.py#L68",
+      "handler": "create",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN03",
+      "method": "PUT",
+      "path": "/api/v1/jobs/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/jobs.py#L73",
+      "handler": "update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN03",
+      "method": "PUT",
+      "path": "/api/v1/job-templates/{id}/job",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/jobs.py#L78",
+      "handler": "classify",
+      "state": "核对等价操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN03",
+      "method": "GET",
+      "path": "/api/v1/job-templates/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/templates.py#L74",
+      "handler": "detail",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN03",
+      "method": "POST",
+      "path": "/api/v1/job-templates",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/templates.py#L78",
+      "handler": "create",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN03",
+      "method": "PUT",
+      "path": "/api/v1/job-templates/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/templates.py#L84",
+      "handler": "update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "PUT",
+      "path": "/api/v1/employees/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L35",
+      "handler": "edit",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "DELETE",
+      "path": "/api/v1/employee-drafts/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L50",
+      "handler": "delete_draft",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employee-drafts/{id}/restore",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L62",
+      "handler": "restore_draft",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "DELETE",
+      "path": "/api/v1/employees/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L72",
+      "handler": "delete",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/restore",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L84",
+      "handler": "restore",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/enable",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L94",
+      "handler": "enable",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employee-batches",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/employee_lifecycle.py#L124",
+      "handler": "batch",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employee-drafts",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L314",
+      "handler": "employee_draft",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L327",
+      "handler": "employee",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "GET",
+      "path": "/api/v1/employees/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L373",
+      "handler": "employee_detail",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "GET",
+      "path": "/api/v1/employees/{id}/inputs",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L380",
+      "handler": "inputs",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/trial",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L387",
+      "handler": "trial",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "GET",
+      "path": "/api/v1/employees/{id}/runs/{run_id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L426",
+      "handler": "observed",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/publish",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L432",
+      "handler": "publish",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/submit",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L446",
+      "handler": "submit",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN04",
+      "method": "POST",
+      "path": "/api/v1/employees/{id}/disable",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/service.py#L459",
+      "handler": "disable",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN05",
+      "method": "GET",
+      "path": "/api/v1/work-items",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L137",
+      "handler": "listing",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "POST",
+      "path": "/api/v1/work-items",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L156",
+      "handler": "create",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "GET",
+      "path": "/api/v1/work-items/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L172",
+      "handler": "detail",
+      "state": "模拟执行端",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/assign",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L176",
+      "handler": "assign",
+      "state": "模拟执行端",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/dispatch",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L192",
+      "handler": "dispatch",
+      "state": "模拟执行端",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/refresh",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L200",
+      "handler": "refresh",
+      "state": "模拟执行端",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN05",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/retry",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L231",
+      "handler": "retry",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN05",
+      "method": "GET",
+      "path": "/api/v1/work-items/{id}/rounds/{number}/artifacts/{artifact_id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L238",
+      "handler": "artifact",
+      "state": "模拟执行端",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN06",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/confirm",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L216",
+      "handler": "confirm",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN06",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/rework",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/work_api.py#L224",
+      "handler": "rework",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "GET",
+      "path": "/api/v1/work-items/{id}/interventions",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L43",
+      "handler": "history",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/takeover",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L49",
+      "handler": "takeover",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/takeover/reconcile",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L60",
+      "handler": "reconcile",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/handback",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L70",
+      "handler": "handback",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/approvals/refresh",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L78",
+      "handler": "refresh",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN07",
+      "method": "POST",
+      "path": "/api/v1/work-items/{id}/approvals/{invocation_id}/decision",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/intervention_api.py#L86",
+      "handler": "decide",
+      "state": "未见操作",
+      "observed_status": []
+    },
+    {
+      "group": "WN09",
+      "method": "GET",
+      "path": "/api/v1/spaces",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L90",
+      "handler": "listing",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN09",
+      "method": "POST",
+      "path": "/api/v1/spaces",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L102",
+      "handler": "create",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN09",
+      "method": "GET",
+      "path": "/api/v1/spaces/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L113",
+      "handler": "detail",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN09",
+      "method": "PUT",
+      "path": "/api/v1/spaces/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L117",
+      "handler": "update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN09",
+      "method": "POST",
+      "path": "/api/v1/spaces/{id}/links",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L127",
+      "handler": "link",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN09",
+      "method": "POST",
+      "path": "/api/v1/spaces/{id}/links/{link_id}/remove",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L142",
+      "handler": "remove",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN09",
+      "method": "GET",
+      "path": "/api/v1/spaces/{id}/links/{link_id}/object",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L169",
+      "handler": "observe",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN09",
+      "method": "GET",
+      "path": "/api/v1/spaces/{id}/links/{link_id}/download",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/spaces.py#L171",
+      "handler": "download",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "POST",
+      "path": "/api/v1/knowledge/uploads",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L95",
+      "handler": "upload",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "GET",
+      "path": "/api/v1/knowledge",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L153",
+      "handler": "listing",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    },
+    {
+      "group": "WN10",
+      "method": "POST",
+      "path": "/api/v1/knowledge",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L187",
+      "handler": "create",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "PUT",
+      "path": "/api/v1/knowledge/{id}",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L189",
+      "handler": "update",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "PUT",
+      "path": "/api/v1/knowledge/{id}/external-source",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L192",
+      "handler": "external_source",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "GET",
+      "path": "/api/v1/knowledge/{id}/versions",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L208",
+      "handler": "versions",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "POST",
+      "path": "/api/v1/knowledge/{id}/lifecycle",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L217",
+      "handler": "lifecycle",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "POST",
+      "path": "/api/v1/knowledge/{id}/search",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge.py#L239",
+      "handler": "search",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "POST",
+      "path": "/api/v1/work-items/{work_id}/knowledge/refresh",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge_citations.py#L19",
+      "handler": "refresh",
+      "state": "待实测",
+      "observed_status": []
+    },
+    {
+      "group": "WN10",
+      "method": "GET",
+      "path": "/api/v1/work-items/{work_id}/knowledge",
+      "source": "https://github.com/HQIT/No.N1/blob/41a8499a3d5b939024da085317f1dfed9ba1f481/applications/workforce-registry/src/dios_workforce/knowledge_citations.py#L71",
+      "handler": "history",
+      "state": "页面已请求",
+      "observed_status": [
+        200
+      ]
+    }
+  ]
+}

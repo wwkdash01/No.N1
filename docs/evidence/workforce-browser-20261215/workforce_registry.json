@@ -1,0 +1,412 @@
+{
+  "result": "PASS",
+  "suite": "independent-application",
+  "application": "dios-workforce-registry==0.7.11",
+  "tests_run": 89,
+  "skipped": 0,
+  "selected_tests": [
+    "test_registry",
+    "test_organization_setup",
+    "test_directory",
+    "test_oidc_login",
+    "test_oidc_renewal",
+    "test_workitems",
+    "test_rework",
+    "test_groups",
+    "test_interventions",
+    "test_compensations",
+    "test_work_api",
+    "test_intervention_api",
+    "test_authorization",
+    "test_spaces",
+    "test_knowledge"
+  ],
+  "cases": [
+    {
+      "test": "test_registry.RegistryTests.test_changed_runtime_keeps_uncertain_request_and_original_revision",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_cli_reads_durable_history_and_utf8_after_writer_exits",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_disable_uncertainty_blocks_new_work_then_reconciles",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_lost_submission_receipt_resumes_original_task",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_no_e2ag_or_changed_identity_or_profile_rejects",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_principal_exclusivity_and_optimistic_version",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_template_snapshot_and_history_survive_restart",
+      "state": "passed"
+    },
+    {
+      "test": "test_registry.RegistryTests.test_unsupported_requirements_cannot_replace_publication",
+      "state": "passed"
+    },
+    {
+      "test": "test_organization_setup.OrganizationSetupTests.test_empty_install_requires_admin_setup_before_use",
+      "state": "passed"
+    },
+    {
+      "test": "test_organization_setup.OrganizationSetupTests.test_legacy_config_imports_once_preserves_data_and_audit",
+      "state": "passed"
+    },
+    {
+      "test": "test_organization_setup.OrganizationSetupTests.test_singleton_repeated_setup_conflict_rename_restart_keeps_identity",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_atomic_failure_and_same_plan_retry",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_invalid_mapping_and_preview_access_are_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_local_job_assignment_survives_source_update_and_preview",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_missing_record_and_older_version_do_not_remove_or_overwrite",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_movement_and_department_parent_mapping_keep_local_ids",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_network_limit_retry_and_endpoint_identity",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_paginated_preview_confirm_history_and_idempotent_restart",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_partial_duplicate_unknown_members_and_nested_groups_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_preview_rechecks_source_configuration_local_state_expiry_and_latest",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_scope_and_conflicting_department_mapping",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_source_drift_invalid_shapes_and_explicit_empty_group",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_source_owned_fields_block_local_edits_and_deletion",
+      "state": "passed"
+    },
+    {
+      "test": "test_directory.DirectoryTests.test_stop_restore_bound_operator_and_preserve_member_identity",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_claim_validation_and_signature_reject",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_explicit_private_development_origin",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_login_cookie_permissions_csrf_logout_and_replay",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_metadata_issuer_redirect_and_legacy_token",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_reader_and_department_scope_unchanged",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_restart_expiry_and_local_operator_disable",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_revocation_outage_and_userinfo_subject_mismatch",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_standard_reauthentication_prompt",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_state_is_bound_to_browser_and_single_use",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_login.OIDCLoginTests.test_unknown_subject_not_username_mapping",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_idle_activity_csrf_polling_and_absolute_expiry",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_legacy_short_session_configuration",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_local_logout_during_provider_outage",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_logout_revokes_latest_rotation_and_prevents_resurrection",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_optional_refresh_token_preserved_and_changed_subject_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_refresh_outage_recovery_invalid_grant_and_permission_change",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_refresh_rotation_and_parallel_requests_across_app_instances",
+      "state": "passed"
+    },
+    {
+      "test": "test_oidc_renewal.RenewalTests.test_rotated_token_survives_userinfo_outage",
+      "state": "passed"
+    },
+    {
+      "test": "test_workitems.WorkItemTests.test_bound_publication_cannot_silently_change",
+      "state": "passed"
+    },
+    {
+      "test": "test_workitems.WorkItemTests.test_duplicate_create_dispatch_recovery_and_process_restart",
+      "state": "passed"
+    },
+    {
+      "test": "test_workitems.WorkItemTests.test_timeout_and_invalid_result_keep_pending_business_state",
+      "state": "passed"
+    },
+    {
+      "test": "test_rework.ReworkTests.test_legacy_pending_submission_keeps_first_round_key",
+      "state": "passed"
+    },
+    {
+      "test": "test_rework.ReworkTests.test_only_returned_work_can_start_new_round",
+      "state": "passed"
+    },
+    {
+      "test": "test_rework.ReworkTests.test_rework_replay_conflict_and_unknown_dispatch_survive_restart",
+      "state": "passed"
+    },
+    {
+      "test": "test_groups.GroupTests.test_fixed_children_replay_atomic_failure_and_no_cycles",
+      "state": "passed"
+    },
+    {
+      "test": "test_groups.GroupTests.test_parent_never_dispatches_and_pending_children_never_pass",
+      "state": "passed"
+    },
+    {
+      "test": "test_interventions.InterventionTests.test_approval_sync_failure_partial_and_stale_data_preserve_history",
+      "state": "passed"
+    },
+    {
+      "test": "test_interventions.InterventionTests.test_lost_cancel_response_restart_and_handback_fence",
+      "state": "passed"
+    },
+    {
+      "test": "test_compensations.CompensationTests.test_compensation_plan_replay_restart_assignment_and_recursion_fences",
+      "state": "passed"
+    },
+    {
+      "test": "test_compensations.CompensationTests.test_unknown_effect_partial_observation_and_failed_compensation_stay_open",
+      "state": "passed"
+    },
+    {
+      "test": "test_compensations.CompensationTests.test_unsettled_source_and_wrong_reviewer_cannot_start_compensation",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_create_dispatch_lost_receipt_restart_and_result_completion",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_failed_retry_requires_terminal_evidence_and_keeps_attempt",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_logs_alone_do_not_complete_work",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_manual_rework_retains_two_rounds_and_old_artifacts",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_no_required_human_and_legacy_cli_cannot_bypass_app_policy",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_observation_failure_integrity_and_optimistic_version",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_relationship_history_respects_department_scope",
+      "state": "passed"
+    },
+    {
+      "test": "test_work_api.WorkApiTests.test_scope_filters_read_only_and_legacy_mapping_no_network",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_approval_independent_identity_scope_and_binding",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_approval_reply_loss_recovers_by_query_without_duplicate_decision",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_consumed_approval_replay_does_not_reapprove_or_dispatch",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_customer_takeover_lost_response_restart_reply_and_explicit_resume",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_http_adapter_separates_credentials_and_escapes_resource_ids",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_local_history_and_approval_refresh_keep_freshness",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_runtime_denial_is_not_converted_to_application_approval",
+      "state": "passed"
+    },
+    {
+      "test": "test_intervention_api.InterventionApiTests.test_scope_reader_and_stale_work_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_binding_default_deny_group_revocation_and_unlink_never_restore_config",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_explicit_organization_admin_and_read_only_work_projection",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_job_assignment_preserves_identity_and_does_not_grant_access",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_mapping_version_admin_and_scope_validation",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_membership_removal_recomputes_role_scope_without_runtime_grant",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_mixed_roles_keep_operation_and_department_paired",
+      "state": "passed"
+    },
+    {
+      "test": "test_authorization.AuthorizationTests.test_scim_group_reuse_is_read_only_and_source_membership_change_revokes",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_crud_scope_readonly_archive_version",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_employee_move_hides_reference_and_blocks_read",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_object_reads_recheck_upstream_revocation",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_scoped_download_denied_before_sdk_and_unlink_revokes",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_work_employee_links_restart_and_reverse_lookup",
+      "state": "passed"
+    },
+    {
+      "test": "test_spaces.SpaceTests.test_wrong_department_work_and_new_version_retains_old",
+      "state": "passed"
+    },
+    {
+      "test": "test_knowledge.KnowledgeTests.test_binding_disable_conflict_and_unlink",
+      "state": "passed"
+    },
+    {
+      "test": "test_knowledge.KnowledgeTests.test_reader_search_and_scoped_filter",
+      "state": "passed"
+    },
+    {
+      "test": "test_knowledge.KnowledgeTests.test_revoked_object_and_deleted_source_do_not_return_old_text",
+      "state": "passed"
+    },
+    {
+      "test": "test_knowledge.KnowledgeTests.test_source_new_version_is_not_silently_accepted",
+      "state": "passed"
+    },
+    {
+      "test": "test_knowledge.KnowledgeTests.test_source_outage_keeps_failure_observation",
+      "state": "passed"
+    }
+  ],
+  "duration_seconds": 11.714,
+  "installed_module_sha256": "5f003f40021e7c1878adb3e250cadaedf311abf17d249307c6bb26ef38517447",
+  "source_hashes": {
+    "scripts/qualify_application.py": "7211d6485042b7ada724a5ae1685670347f15e18773bad3af640f42ec87d6956",
+    "applications/workforce-registry/tests/test_registry.py": "2e89a4679ec1e1941cc422b18686ea25916320393fef0fcb8c2dd7fe618ef580",
+    "applications/workforce-registry/tests/test_organization_setup.py": "9a4d104fff4c20de5bc877aa1a3f123aed08e41dab669517fb1ac59eb77e5224",
+    "applications/workforce-registry/tests/test_directory.py": "fae73e9a85ccfdf8a84b09726530352985a9b262c377d27f4daf681dc1da4c28",
+    "applications/workforce-registry/tests/test_oidc_login.py": "678be1b517e51c015591b4274b42d3ed7967931e7e77ab6c387eda7847dd6354",
+    "applications/workforce-registry/tests/test_oidc_renewal.py": "982436242281fff6b25a808ab9d2bd440e88bb64a34c85acbb7e23c1f584787d",
+    "applications/workforce-registry/tests/test_workitems.py": "e89fb0603110d4a978ec5ecf024fb2fb31e45d0e2fc4198ea1092fa7bcae5157",
+    "applications/workforce-registry/tests/test_rework.py": "611ca1bf66ed76b5c32ac0c7cb2a3454176717f81ebb29026d95ac6fb6a412a8",
+    "applications/workforce-registry/tests/test_groups.py": "a8da2e8b3dff0862cadd8393249f518535ee5970c70efe08459671d17ba35f24",
+    "applications/workforce-registry/tests/test_interventions.py": "b0a87ffb86f1682fd6bceb8df781298b4e2d3cc1fd82f5a3066114d44105fa14",
+    "applications/workforce-registry/tests/test_compensations.py": "edff0c65fc56946b14352da7b2e5246d3c21b5acc0e4f4ad87f07885d11dc924",
+    "applications/workforce-registry/tests/test_work_api.py": "125d1accb654d604a13b71628388487f34a16a4e4a84fd2f5da2b58a31e170f6",
+    "applications/workforce-registry/tests/test_intervention_api.py": "8defa14e400ca2ff7b3b5eb7ba7d44a37eda1bb3e5f934fa4b87e61e497544c9",
+    "applications/workforce-registry/tests/test_authorization.py": "087d1a93b546486c0cceefc84f1230a93ef5e6ceaa3a5f5c1a6b3c7e0e0b6eac",
+    "applications/workforce-registry/tests/test_spaces.py": "d3eedb565ea53b96197fdc633110c41dd83d261d16700c3135c775c814eba60e",
+    "applications/workforce-registry/tests/test_knowledge.py": "e4cdca1b7c8a0595a138a7529a9d19d37a215ccd8f5b131ba66d49be5e61affa"
+  },
+  "conditions": {
+    "storage": "isolated application state",
+    "dependencies": "installed packages and public SDK; backend imports rejected",
+    "external_services": "contract test doubles and local synthetic services"
+  },
+  "not_qualified": [
+    "DiOS Worker/E2AG execution enforcement",
+    "live enterprise directory/IdP",
+    "DiOS-owned joint cases; HQIT/DiOS scripts/qualify_non1_joint.py"
+  ]
+}
