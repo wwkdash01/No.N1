@@ -1,0 +1,18 @@
+No.N+1 application definitions are self-contained; DiOS L1 baseline matches.
+test_access_revoked_during_query (test_questions.Questions.test_access_revoked_during_query) ... ok
+test_different_writer_cannot_claim_receipt (test_questions.Questions.test_different_writer_cannot_claim_receipt) ... ok
+test_limited_parallelism_paging_and_deadline (test_questions.Questions.test_limited_parallelism_paging_and_deadline) ... ok
+test_lost_receipt_with_next_question_in_same_run (test_questions.Questions.test_lost_receipt_with_next_question_in_same_run) ... ok
+test_profile_without_reply_is_observation_only (test_questions.Questions.test_profile_without_reply_is_observation_only) ... ok
+test_receipt_recovery_same_round_then_verify_result (test_questions.Questions.test_receipt_recovery_same_round_then_verify_result) ... ok
+test_scope_version_identity_and_conflicts (test_questions.Questions.test_scope_version_identity_and_conflicts) ... ok
+test_stale_question_and_disabled_employee (test_questions.Questions.test_stale_question_and_disabled_employee) ... ok
+test_observe_takeover_return (test_help.HelpTests.test_observe_takeover_return) ... ok
+test_reply_cross_entry (test_help.HelpTests.test_reply_cross_entry) ... ok
+test_independent_review_and_original_round (test_work.WorkTests.test_independent_review_and_original_round) ... ok
+test_retry (test_work.WorkTests.test_retry) ... ok
+test_create_bind_trial_publish (test_employee.EmployeeTests.test_create_bind_trial_publish) ... ok
+test_credential_failures (test_employee.EmployeeTests.test_credential_failures) ... ok
+test_reject_overrides_and_wrong_identity (test_employee.EmployeeTests.test_reject_overrides_and_wrong_identity) ... ok
+Ran 15 tests in 1.577s
+OK

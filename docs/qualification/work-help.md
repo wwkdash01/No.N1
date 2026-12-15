@@ -37,3 +37,7 @@ python scripts/qualify_work_help_browser.py --output workspace/help-browser
 另行联验需安装支持求助的 SDK 并启动配套 DiOS 测试服务。先设置环境变量 PRIVATE_SETTINGS 指向隔离私有目录下尚不存在的文件。在 DiOS 测试环境中执行 `PYTHONPATH=backend python backend/tests/serve_external_input.py "$PRIVATE_SETTINGS"`，就绪后在本仓执行 `python scripts/qualify_question_runtime.py --settings "$PRIVATE_SETTINGS"`。脚本仅接受回环测试地址，结果不含配置或凭据。完成后停止测试服务并确认私有配置已清理。
 
 执行器为合成实现，未验生产 Worker、真实企业身份、实际工具审批人、客户应用或人工业务签收。候选 SDK 联验不能替代默认锁定版本升级后的发布验证。
+
+## 配套 SDK 固定与复验
+
+当前集成分支用[运行时契约锁](../../contracts/dios.lock.json)和[安装清单](../../requirements.txt)固定到可获取的 SDK 0.1.24。首次业务接口验证使用候选 SDK，固定后在独立目录用 `python -m pip install --no-deps -r requirements.txt` 安装本仓包及 SDK，核验[安装来源与提交](../evidence/work-help-20261215/sdk/installed.json)。测试依赖由同一 Python 3.12 的预备环境提供。以此目录优先加载应用和 SDK，复查问题、人工回复和员工工具。另对同一提交运行 `python scripts/check_contract_boundaries.py --dios-schema "$DIOS/contracts/v1/domain.schema.json"`。L1 定义一致，15 项[回归](../evidence/work-help-20261215/sdk/checks.txt)通过。发布时按已批准的仓库和不可变提交重新核验，不使用浮动分支。
