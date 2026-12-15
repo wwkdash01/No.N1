@@ -10,6 +10,7 @@ import math
 import os
 from pathlib import Path
 import secrets
+import re
 import sqlite3
 import time
 from urllib.parse import urlsplit
@@ -135,7 +136,9 @@ class OIDCLogin:
         self.validate_url(self.public_url)
         check(urlsplit(self.public_url).path in ('', '/') and not self.public_url.endswith('/'), 'OIDC_PUBLIC_ORIGIN_REQUIRED')
         self.secure = urlsplit(self.public_url).scheme == 'https'
-        self.callback = self.public_url + '/api/v1/auth/callback'
+        self.base_path = cfg.get('base_path', '')
+        check(re.fullmatch(r'(?:/[a-zA-Z0-9_-]+)*', self.base_path), 'INVALID_BASE_PATH')
+        self.callback = self.public_url + self.base_path + '/api/v1/auth/callback'
         self.client_id = cfg['client_id']
         self.max_age = cfg.get('session_seconds', 28800)
         check(type(self.max_age) is int and 60 <= self.max_age <= 28800, 'INVALID_SESSION_DURATION')
@@ -187,7 +190,7 @@ class OIDCLogin:
                          and not value.startswith('/api/') and len(value) <= 2048) else '/'
 
     def set_cookie(self, response, name, value, max_age):
-        response.set_cookie(name, value, max_age=max_age, secure=self.secure, httponly=True, samesite='lax', path='/')
+        response.set_cookie(name, value, max_age=max_age, secure=self.secure, httponly=True, samesite='lax', path=self.base_path or '/')
 
     def csrf(self, request, session):
         if request.headers.get('origin') != self.public_url or not hmac.compare_digest(
@@ -296,7 +299,7 @@ class OIDCLogin:
             self.store.delete(request.cookies.get(self.transaction_cookie))
             if options:
                 self.store.delete(request.cookies.get(self.cookie))
-                response.delete_cookie(self.cookie, path='/')
+                response.delete_cookie(self.cookie, path=self.base_path or '/')
             pending = self.store.put('login', dict(state=request.session, next=self.return_path(request.query_params.get('next'))), time.time() + 300)
             self.set_cookie(response, self.transaction_cookie, pending, 300)
             return response
@@ -334,11 +337,11 @@ class OIDCLogin:
                     idle_expires_at=min(absolute, time.time()+self.idle_age),
                     token={k: token[k] for k in ('access_token','token_type','expires_at','refresh_token') if k in token}), absolute)
                 self.store.delete(request.cookies.get(self.cookie))
-                response = RedirectResponse(self.return_path(pending['next']), status_code=303)
+                response = RedirectResponse(self.base_path + self.return_path(pending['next']), status_code=303)
                 self.set_cookie(response, self.cookie, secret, max(1, int(absolute-time.time())))
             except (httpx.HTTPError, OAuthError, JoseError, ValueError, KeyError, TypeError, RegistryError):
-                response = RedirectResponse('/?login_error=' + error, status_code=303)
-            response.delete_cookie(self.transaction_cookie, path='/')
+                response = RedirectResponse(self.base_path + '/?login_error=' + error, status_code=303)
+            response.delete_cookie(self.transaction_cookie, path=self.base_path or '/')
             return response
 
         @app.get('/api/v1/auth/session')
@@ -351,7 +354,7 @@ class OIDCLogin:
                 if exc.status_code != 401:
                     raise
                 response = JSONResponse(dict(enabled=True, authenticated=False))
-                response.delete_cookie(self.cookie, path='/')
+                response.delete_cookie(self.cookie, path=self.base_path or '/')
                 return response
             return self.session_view(operator, current)
 
@@ -378,6 +381,6 @@ class OIDCLogin:
                             pass
             self.store.delete(request.cookies.get(self.transaction_cookie))
             response = JSONResponse(dict(authenticated=False))
-            response.delete_cookie(self.cookie, path='/')
-            response.delete_cookie(self.transaction_cookie, path='/')
+            response.delete_cookie(self.cookie, path=self.base_path or '/')
+            response.delete_cookie(self.transaction_cookie, path=self.base_path or '/')
             return response

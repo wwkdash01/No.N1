@@ -47,6 +47,14 @@ class OIDCLoginTests(unittest.IsolatedAsyncioTestCase):
         await self.client.aclose()
         self.registration.stop();self.temp.cleanup()
 
+    def test_external_prefix(self):
+        self.config['oidc']['base_path'] = '/workforce'
+        self.assertEqual(OIDCLogin(self.config).callback, self.origin+'/workforce/api/v1/auth/callback')
+        for path in ('//other', '/../other', '/x?', '/x#'):
+            self.config['oidc']['base_path'] = path
+            with self.assertRaises(RegistryError):
+                OIDCLogin(self.config)
+
     def provider(self, request):
         path = request.url.path
         if self.unavailable:

@@ -23,7 +23,7 @@ export default function Navigation({section,en,follow,manageAccess=false,showPag
   desktop.addEventListener('change',closeOnDesktop);
   return ()=>{desktop.removeEventListener('change',closeOnDesktop);panel.close();document.body.style.overflow=overflow;if(opener instanceof HTMLElement&&opener.isConnected)opener.focus();};
  },[mobileOpen]);
- function link(item:typeof sections[number]){return <a key={item.id} className={section===item.id?'active':''} aria-current={section===item.id?'page':undefined} href={item.path} onClick={e=>{follow(e,item.path);if(!e.metaKey&&!e.ctrlKey)setMobileOpen(false);}}>{en?item.en:item.zh}{!item.live&&<small>{en?'Not available':'未开放'}</small>}</a>;}
+ function link(item:typeof sections[number]){return <a key={item.id} className={section===item.id?'active':''} aria-current={section===item.id?'page':undefined} href={import.meta.env.BASE_URL.slice(0,-1)+item.path} onClick={e=>{follow(e,item.path);if(!e.metaKey&&!e.ctrlKey)setMobileOpen(false);}}>{en?item.en:item.zh}{!item.live&&<small>{en?'Not available':'未开放'}</small>}</a>;}
  function items(prefix:string){return sections.filter(item=>item.id!=="authorization"||manageAccess).map(item=>{
   const group=navigationGroups.find(g=>g.pages.has(item.id));
   if(!group)return link(item);
