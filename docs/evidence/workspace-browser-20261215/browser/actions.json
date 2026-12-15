@@ -1,0 +1,250 @@
+{
+  "runtime": "synthetic",
+  "browser": "158.0.8127.91",
+  "trace": [
+    {
+      "label": "保存",
+      "method": "POST",
+      "route": "/spaces",
+      "status": 200,
+      "version": 1
+    },
+    {
+      "label": "保存",
+      "method": "PUT",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3",
+      "status": 200,
+      "version": 2
+    },
+    {
+      "label": "归档空间",
+      "method": "PUT",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3",
+      "status": 200,
+      "version": 3
+    },
+    {
+      "label": "恢复使用",
+      "method": "PUT",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3",
+      "status": 200,
+      "version": 4
+    },
+    {
+      "label": "关联",
+      "method": "POST",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links",
+      "status": 200,
+      "version": 5
+    },
+    {
+      "label": "查看工作与成果",
+      "method": "GET",
+      "route": "/work-items/work-dfcf654602bd30d107ce6ff6c6f8d3e8",
+      "status": 200
+    },
+    {
+      "label": "下载成果 · result",
+      "bytes": 34,
+      "digest": "a22092b4d7183d157cc81fa4f71b2a9ccd992c6316683e6c361f2660682c346a"
+    },
+    {
+      "label": "关联",
+      "method": "POST",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links",
+      "status": 200,
+      "version": 6
+    },
+    {
+      "label": "解除关联",
+      "status": 200
+    },
+    {
+      "label": "关联",
+      "method": "POST",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links",
+      "status": 200,
+      "version": 8
+    },
+    {
+      "label": "检查来源",
+      "method": "GET",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links/link-4d6736468dc64318be8bf3863e2629e7/object",
+      "status": 200,
+      "state": "available"
+    },
+    {
+      "label": "下载",
+      "bytes": 30,
+      "digest": "8d7aead0537ba4c6bedb9ae7af680ae22e9301463f751897290fca2b8a84b69c"
+    },
+    {
+      "label": "保存",
+      "method": "POST",
+      "route": "/knowledge",
+      "status": 200,
+      "version": 1,
+      "state": "active"
+    },
+    {
+      "label": "保存",
+      "method": "PUT",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e",
+      "status": 200,
+      "version": 2,
+      "state": "active"
+    },
+    {
+      "label": "保存来源信息",
+      "method": "PUT",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e/external-source",
+      "status": 200,
+      "version": 3,
+      "state": "active"
+    },
+    {
+      "label": "检索",
+      "method": "POST",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e/search",
+      "status": 200,
+      "state": "matched"
+    },
+    {
+      "label": "上传",
+      "method": "POST",
+      "route": "/knowledge/uploads",
+      "status": 200,
+      "version": 1,
+      "state": "active"
+    },
+    {
+      "label": "上传",
+      "method": "POST",
+      "route": "/knowledge/uploads",
+      "status": 200,
+      "version": 2,
+      "state": "active"
+    },
+    {
+      "label": "下载此版本",
+      "bytes": 13,
+      "digest": "2364937d2ea808a880a2be1ca8473e91aeafde5a7f4edadd0b4a4cec106d2431"
+    },
+    {
+      "label": "下载此版本",
+      "bytes": 13,
+      "digest": "c0c14b8634749a5d6aef7ea9329b125ff9352718102378413fde31fb77b9e9ab"
+    },
+    {
+      "label": "归档",
+      "method": "POST",
+      "route": "/knowledge/knowledge-c177a33c2fbf4c5b881f2307d4d76de5/lifecycle",
+      "status": 200,
+      "version": 3,
+      "state": "archived"
+    },
+    {
+      "role": "reader",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links/link-e831546455c44ffa821249f593e260b6/download",
+      "status": 409,
+      "error": "DOCUMENT_NOT_ACTIVE"
+    },
+    {
+      "label": "确认移入回收站",
+      "method": "POST",
+      "route": "/knowledge/knowledge-c177a33c2fbf4c5b881f2307d4d76de5/lifecycle",
+      "status": 200,
+      "version": 4,
+      "state": "deleted"
+    },
+    {
+      "label": "恢复",
+      "method": "POST",
+      "route": "/knowledge/knowledge-c177a33c2fbf4c5b881f2307d4d76de5/lifecycle",
+      "status": 200,
+      "version": 5,
+      "state": "archived"
+    },
+    {
+      "label": "恢复",
+      "method": "POST",
+      "route": "/knowledge/knowledge-c177a33c2fbf4c5b881f2307d4d76de5/lifecycle",
+      "status": 200,
+      "version": 6,
+      "state": "active"
+    },
+    {
+      "label": "查找资料",
+      "method": "POST",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e/search",
+      "status": 200,
+      "state": "matched"
+    },
+    {
+      "label": "同步检索出处",
+      "method": "POST",
+      "route": "/work-items/work-dfcf654602bd30d107ce6ff6c6f8d3e8/knowledge/refresh",
+      "status": 200,
+      "recorded": 1
+    },
+    {
+      "label": "下载原文件",
+      "bytes": 30,
+      "digest": "8d7aead0537ba4c6bedb9ae7af680ae22e9301463f751897290fca2b8a84b69c"
+    },
+    {
+      "role": "scoped",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3",
+      "status": 403,
+      "error": "DEPARTMENT_ACCESS_DENIED"
+    },
+    {
+      "role": "scoped",
+      "route": "/spaces/space-fda0ad2fbaa54a5b9151e2663b3b19c3/links/link-4d6736468dc64318be8bf3863e2629e7/download",
+      "status": 403,
+      "error": "DEPARTMENT_ACCESS_DENIED"
+    },
+    {
+      "role": "scoped",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e/search",
+      "status": 403,
+      "error": "DEPARTMENT_ACCESS_DENIED"
+    },
+    {
+      "role": "scoped",
+      "route": "/work-items/work-dfcf654602bd30d107ce6ff6c6f8d3e8/knowledge",
+      "status": 403,
+      "error": "DEPARTMENT_ACCESS_DENIED"
+    },
+    {
+      "role": "reader",
+      "route": "/work-items/work-dfcf654602bd30d107ce6ff6c6f8d3e8/knowledge/refresh",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "label": "下载原文件",
+      "role": "reader",
+      "status": 502,
+      "error": "OBJECT_ACCESS_DENIED"
+    },
+    {
+      "label": "检索",
+      "method": "POST",
+      "route": "/knowledge/knowledge-06d2b726b2444b959eb748669375bf5e/search",
+      "status": 200,
+      "state": "unavailable"
+    },
+    {
+      "lookup": [
+        "外部规范"
+      ],
+      "preview_after_denial": false
+    },
+    {
+      "label": "下载原文件",
+      "bytes": 30,
+      "digest": "8d7aead0537ba4c6bedb9ae7af680ae22e9301463f751897290fca2b8a84b69c"
+    }
+  ]
+}

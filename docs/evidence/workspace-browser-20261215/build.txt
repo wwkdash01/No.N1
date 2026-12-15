@@ -1,0 +1,13 @@
+
+> non1-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 229 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.98 kB │ gzip:   0.54 kB
+dist/assets/index-wpv6wfIt.css   66.63 kB │ gzip:  13.29 kB
+dist/assets/index-DU4aWEnx.js   478.91 kB │ gzip: 147.65 kB
+✓ built in 400ms

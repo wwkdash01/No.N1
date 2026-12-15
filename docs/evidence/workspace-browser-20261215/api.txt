@@ -1,0 +1,33 @@
+test_crud_scope_readonly_archive_version (test_spaces.SpaceTests.test_crud_scope_readonly_archive_version) ... ok
+test_employee_move_hides_reference_and_blocks_read (test_spaces.SpaceTests.test_employee_move_hides_reference_and_blocks_read) ... ok
+test_object_reads_recheck_upstream_revocation (test_spaces.SpaceTests.test_object_reads_recheck_upstream_revocation) ... ok
+test_scoped_download_denied_before_sdk_and_unlink_revokes (test_spaces.SpaceTests.test_scoped_download_denied_before_sdk_and_unlink_revokes) ... ok
+test_work_employee_links_restart_and_reverse_lookup (test_spaces.SpaceTests.test_work_employee_links_restart_and_reverse_lookup) ... ok
+test_wrong_department_work_and_new_version_retains_old (test_spaces.SpaceTests.test_wrong_department_work_and_new_version_retains_old) ... ok
+test_binding_disable_conflict_and_unlink (test_knowledge.KnowledgeTests.test_binding_disable_conflict_and_unlink) ... ok
+test_reader_search_and_scoped_filter (test_knowledge.KnowledgeTests.test_reader_search_and_scoped_filter) ... ok
+test_revoked_object_and_deleted_source_do_not_return_old_text (test_knowledge.KnowledgeTests.test_revoked_object_and_deleted_source_do_not_return_old_text) ... ok
+test_source_new_version_is_not_silently_accepted (test_knowledge.KnowledgeTests.test_source_new_version_is_not_silently_accepted) ... ok
+test_source_outage_keeps_failure_observation (test_knowledge.KnowledgeTests.test_source_outage_keeps_failure_observation) ... ok
+test_binding_changed_during_receipt_read_is_rejected (test_knowledge_citations.CitationTests.test_binding_changed_during_receipt_read_is_rejected) ... ok
+test_missing_receipt_and_invalid_result_never_persist (test_knowledge_citations.CitationTests.test_missing_receipt_and_invalid_result_never_persist) ... ok
+test_owned_document_new_version_keeps_original_work_citation (test_knowledge_citations.CitationTests.test_owned_document_new_version_keeps_original_work_citation) ... ok
+test_persist_idempotency_and_current_access (test_knowledge_citations.CitationTests.test_persist_idempotency_and_current_access) ... ok
+test_round_history_and_disabled_binding (test_knowledge_citations.CitationTests.test_round_history_and_disabled_binding) ... ok
+test_lost_receipt_retry_reuses_remote_key (test_document_upload.UploadTests.test_lost_receipt_retry_reuses_remote_key) ... ok
+test_no_publication_for_reader_wrong_department_or_invalid_content (test_document_upload.UploadTests.test_no_publication_for_reader_wrong_department_or_invalid_content) ... ok
+test_upload_and_replay_have_one_link_and_no_search_claim (test_document_upload.UploadTests.test_upload_and_replay_have_one_link_and_no_search_claim) ... ok
+test_archive_delete_restore_gate_all_local_read_paths (test_document_lifecycle.LifecycleTests.test_archive_delete_restore_gate_all_local_read_paths) ... ok
+test_external_binding_archive_leaves_source_and_independent_link_intact (test_document_lifecycle.LifecycleTests.test_external_binding_archive_leaves_source_and_independent_link_intact) ... ok
+test_lifecycle_permissions_and_archived_version_upload (test_document_lifecycle.LifecycleTests.test_lifecycle_permissions_and_archived_version_upload) ... ok
+test_new_version_replay_and_old_version_read (test_document_lifecycle.LifecycleTests.test_new_version_replay_and_old_version_read) ... ok
+test_owned_alias_cannot_bypass_archive (test_document_lifecycle.LifecycleTests.test_owned_alias_cannot_bypass_archive) ... ok
+test_pending_retry_after_unrelated_space_change (test_document_lifecycle.LifecycleTests.test_pending_retry_after_unrelated_space_change) ... ok
+test_permissions_and_local_document_rejected (test_external_source.ExternalSourceTests.test_permissions_and_local_document_rejected) ... ok
+test_save_read_revision_and_source_untouched (test_external_source.ExternalSourceTests.test_save_read_revision_and_source_untouched) ... ok
+test_unsafe_urls_rejected_and_optional_link (test_external_source.ExternalSourceTests.test_unsafe_urls_rejected_and_optional_link) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.505s
+
+OK
