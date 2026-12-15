@@ -1,0 +1,234 @@
+[
+  {
+    "method": "GET",
+    "path": "/state",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/employee-drafts",
+    "status": 200,
+    "state": "preparing"
+  },
+  {
+    "method": "POST",
+    "path": "/employees",
+    "status": 200,
+    "state": "draft"
+  },
+  {
+    "method": "POST",
+    "path": "/employees/employee-52106241b047b37aca8d77b1dec3df04/trial",
+    "status": 200,
+    "run": "run-0"
+  },
+  {
+    "method": "GET",
+    "path": "/employees/employee-52106241b047b37aca8d77b1dec3df04/runs/run-0",
+    "status": 200,
+    "state": "succeeded"
+  },
+  {
+    "method": "POST",
+    "path": "/employees/employee-52106241b047b37aca8d77b1dec3df04/publish",
+    "status": 200,
+    "state": "active"
+  },
+  {
+    "method": "POST",
+    "path": "/work-items",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": null,
+    "state": "draft",
+    "round": 1,
+    "version": 1,
+    "run": null,
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/assign",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "assigned",
+    "round": 1,
+    "version": 2,
+    "run": null,
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/dispatch",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "in_progress",
+    "round": 1,
+    "version": 3,
+    "run": "run-1",
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/refresh",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "awaiting_review",
+    "round": 1,
+    "version": 4,
+    "run": "run-1",
+    "read_only": false
+  },
+  {
+    "method": "GET",
+    "path": "/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "awaiting_review",
+    "round": 1,
+    "version": 4,
+    "run": "run-1",
+    "read_only": true
+  },
+  {
+    "method": "GET",
+    "path": "/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "awaiting_review",
+    "round": 1,
+    "version": 4,
+    "run": "run-1",
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/confirm",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "changes_requested",
+    "round": 1,
+    "version": 5,
+    "run": "run-1",
+    "read_only": false,
+    "decision": "reject",
+    "actor": "admin"
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/confirm",
+    "status": 409,
+    "error": "DECISION_CONFLICT"
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/rework",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "assigned",
+    "round": 2,
+    "version": 6,
+    "run": null,
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/dispatch",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "in_progress",
+    "round": 2,
+    "version": 7,
+    "run": "run-2",
+    "read_only": false
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/refresh",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "awaiting_review",
+    "round": 2,
+    "version": 8,
+    "run": "run-2",
+    "read_only": false
+  },
+  {
+    "method": "GET",
+    "path": "/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "awaiting_review",
+    "round": 2,
+    "version": 8,
+    "run": "run-2",
+    "read_only": true
+  },
+  {
+    "method": "POST",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/confirm",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "completed",
+    "round": 2,
+    "version": 9,
+    "run": "run-2",
+    "read_only": false,
+    "decision": "accept",
+    "actor": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174",
+    "status": 200,
+    "id": "work-f591f269bbc9e757d6892e4064846174",
+    "employee": "employee-52106241b047b37aca8d77b1dec3df04",
+    "state": "completed",
+    "round": 2,
+    "version": 9,
+    "run": "run-2",
+    "read_only": false,
+    "decision": "accept",
+    "actor": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/rounds/1/artifacts/result",
+    "status": 200,
+    "size": 52,
+    "sha256": "fd878299126f1f428071a1555b7fe59ca17cbb8a96f76c39096ded1492e76c5a"
+  },
+  {
+    "method": "GET",
+    "path": "/work-items/work-f591f269bbc9e757d6892e4064846174/rounds/2/artifacts/result",
+    "status": 200,
+    "size": 52,
+    "sha256": "fc0bfc6002d57c0797d2f80a0e8c8f5b232a24f2d631a7f7ed340feff499c594"
+  }
+]
