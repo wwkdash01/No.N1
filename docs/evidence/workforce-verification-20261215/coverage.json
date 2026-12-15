@@ -1,0 +1,1030 @@
+[
+  {
+    "section": "登录、企业与成员",
+    "operation": "GET /api/v1/auth/login",
+    "coverage": "browser",
+    "responses": {
+      "oidc": [
+        302
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "GET /api/v1/auth/callback",
+    "coverage": "browser",
+    "responses": {
+      "oidc": [
+        303
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "GET /api/v1/auth/session",
+    "coverage": "browser",
+    "responses": {
+      "oidc": [
+        200
+      ]
+    },
+    "mode": "oidc"
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/auth/activity",
+    "coverage": "browser",
+    "responses": {
+      "oidc": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/auth/logout",
+    "coverage": "browser",
+    "responses": {
+      "oidc": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "GET /api/v1/state",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "oidc": [
+        200
+      ],
+      "organization": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "PUT /api/v1/organization",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/departments",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "PUT /api/v1/departments/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/members",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "PUT /api/v1/members/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "DELETE /api/v1/departments/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/departments/{id}/restore",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "DELETE /api/v1/members/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "POST /api/v1/members/{id}/restore",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "登录、企业与成员",
+    "operation": "GET /api/v1/auth/session",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "organization": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    },
+    "mode": "local"
+  },
+  {
+    "section": "目录与角色",
+    "operation": "GET /api/v1/authorization",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "POST /api/v1/authorization/groups",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "PUT /api/v1/authorization/groups/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "PUT /api/v1/authorization/groups/{id}/grants",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "PUT /api/v1/authorization/operators/{id}/member",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "PUT /api/v1/members/{id}/jobs",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "GET /api/v1/directory/sources",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "POST /api/v1/directory/{source}/preview",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "GET /api/v1/directory/plans/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "目录与角色",
+    "operation": "POST /api/v1/directory/plans/{id}/apply",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "POST /api/v1/jobs",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "PUT /api/v1/jobs/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "PUT /api/v1/job-templates/{id}/job",
+    "coverage": "classification_in_template_editor",
+    "responses": {}
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "GET /api/v1/job-templates/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "POST /api/v1/job-templates",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "岗位和模板",
+    "operation": "PUT /api/v1/job-templates/{id}",
+    "coverage": "browser",
+    "responses": {
+      "organization": [
+        200,
+        409
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "PUT /api/v1/employees/{id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "DELETE /api/v1/employee-drafts/{id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employee-drafts/{id}/restore",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "DELETE /api/v1/employees/{id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/restore",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/enable",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employee-batches",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employee-drafts",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "GET /api/v1/employees/{id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "GET /api/v1/employees/{id}/inputs",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/trial",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "GET /api/v1/employees/{id}/runs/{run_id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/publish",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200,
+        409
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/submit",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工配置及生命周期",
+    "operation": "POST /api/v1/employees/{id}/disable",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "GET /api/v1/work-items",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "POST /api/v1/work-items",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "GET /api/v1/work-items/{id}",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200,
+        403
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "POST /api/v1/work-items/{id}/assign",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "POST /api/v1/work-items/{id}/dispatch",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "POST /api/v1/work-items/{id}/refresh",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200,
+        503
+      ],
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "POST /api/v1/work-items/{id}/retry",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作创建、分派与执行",
+    "operation": "GET /api/v1/work-items/{id}/rounds/{number}/artifacts/{artifact_id}",
+    "coverage": "browser",
+    "responses": {
+      "work_continuity": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "人工验收与返工",
+    "operation": "POST /api/v1/work-items/{id}/confirm",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200,
+        409
+      ],
+      "work_review_browser": [
+        200,
+        409
+      ]
+    }
+  },
+  {
+    "section": "人工验收与返工",
+    "operation": "POST /api/v1/work-items/{id}/rework",
+    "coverage": "browser",
+    "responses": {
+      "work_review_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "GET /api/v1/work-items/{id}/interventions",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "POST /api/v1/work-items/{id}/takeover",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "POST /api/v1/work-items/{id}/takeover/reconcile",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "POST /api/v1/work-items/{id}/handback",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "POST /api/v1/work-items/{id}/approvals/refresh",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "接管、归还、审批观测",
+    "operation": "POST /api/v1/work-items/{id}/approvals/{invocation_id}/decision",
+    "coverage": "independent_runtime_approval",
+    "responses": {}
+  },
+  {
+    "section": "员工求助",
+    "operation": "GET /api/v1/questions",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "员工求助",
+    "operation": "POST /api/v1/work-items/{id}/questions/{question_id}/reply",
+    "coverage": "browser",
+    "responses": {
+      "stale": [
+        200,
+        409
+      ],
+      "work_help_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "GET /api/v1/spaces",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "POST /api/v1/spaces",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "GET /api/v1/spaces/{id}",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "PUT /api/v1/spaces/{id}",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "POST /api/v1/spaces/{id}/links",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "POST /api/v1/spaces/{id}/links/{link_id}/remove",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "GET /api/v1/spaces/{id}/links/{link_id}/object",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "工作空间及关联",
+    "operation": "GET /api/v1/spaces/{id}/links/{link_id}/download",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200,
+        502
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "POST /api/v1/knowledge/uploads",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "GET /api/v1/knowledge",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "POST /api/v1/knowledge",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "PUT /api/v1/knowledge/{id}",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "PUT /api/v1/knowledge/{id}/external-source",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "GET /api/v1/knowledge/{id}/versions",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "POST /api/v1/knowledge/{id}/lifecycle",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "POST /api/v1/knowledge/{id}/search",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "POST /api/v1/work-items/{work_id}/knowledge/refresh",
+    "coverage": "browser",
+    "responses": {
+      "workspace_browser": [
+        200
+      ]
+    }
+  },
+  {
+    "section": "知识与资料",
+    "operation": "GET /api/v1/work-items/{work_id}/knowledge",
+    "coverage": "browser",
+    "responses": {
+      "lifecycle": [
+        200
+      ],
+      "stale": [
+        200
+      ],
+      "work_continuity": [
+        200
+      ],
+      "work_events": [
+        200
+      ],
+      "work_help_browser": [
+        200
+      ],
+      "work_review_browser": [
+        200
+      ],
+      "workspace_browser": [
+        200
+      ]
+    }
+  }
+]
