@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "non1-workforce-mcp"
+version = "0.1.0"
+description = "MCP adapter for the No.N1 workforce service"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0", "httpx>=0.28,<1", "jsonschema>=4.20", "uvicorn>=0.31"]
+
+[project.scripts]
+non1-workforce-mcp = "non1_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
