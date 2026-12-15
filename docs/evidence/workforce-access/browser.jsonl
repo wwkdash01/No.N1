@@ -1,0 +1,12 @@
+{"client":"web","user":"admin","authenticated":true,"domain_trial":"succeeded","employee":"active"}
+{"client":"web","user":"reader","authenticated":true,"round":1,"read_only":true}
+{"client":"web","user":"unmapped","authenticated":false}
+{"client":"direct","oauth":"code+S256","resource":"workforce","scope":"openid non1.read non1.write","user":"reader","tool":"non1_create_work","denied":"ADMIN_REQUIRED"}
+{"client":"direct","oauth":"code+S256","resource":"workforce","user":"admin","tools":["non1_create_work","non1_assign_work"],"work":"work-9e138bad482cc83fc30aec4dde0ee8de","version":2,"run_id":null}
+{"client":"direct","user":"reader","tool":"non1_get_work","work":"work-9e138bad482cc83fc30aec4dde0ee8de","run_id":null}
+{"client":"direct","temporary_follow_grant":true,"user":"admin","tool":"non1_create_work","sequence":"page first","page_receipt_http":200,"work":"work-4302cc2808ddb33bf5c038c1c309e036"}
+{"client":"direct","temporary_follow_grant":true,"user":"admin","tool":"non1_assign_work","sequence":"call first","page_receipt_http":200,"work":"work-4302cc2808ddb33bf5c038c1c309e036","version":2,"run_id":null}
+{"client":"direct","temporary_follow_grant":false,"user":"admin","tool":"non1_create_work","page_call_header":true,"denied":"INVALID_PAGE_CALL"}
+{"client":"direct","user":"admin","resource":"dios","scope":"openid non1.read","http":401}
+{"client":"direct","user":"admin","resource":"workforce","scope":"openid","http":403}
+{"client":"web","user":"admin","iframe":"same origin","round":1,"observation":"SSE","draft_retained":true,"logout":true}
