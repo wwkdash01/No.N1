@@ -189,6 +189,41 @@
       ],
       "title": "Version",
       "type": "object"
+    },
+    "Reply": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "key": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "round_number": {
+          "minimum": 1,
+          "title": "Round Number",
+          "type": "integer"
+        },
+        "answer": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "key",
+        "round_number",
+        "answer"
+      ],
+      "title": "Reply",
+      "type": "object"
     }
   }
 }

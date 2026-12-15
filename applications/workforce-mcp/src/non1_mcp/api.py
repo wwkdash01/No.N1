@@ -6,10 +6,10 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from . import employee, work
+from . import employee, help, work
 from .common import Denied
 
-TOOLS = employee.TOOLS + work.TOOLS
+TOOLS = employee.TOOLS + work.TOOLS + help.TOOLS
 
 
 class Workforce:
@@ -71,6 +71,8 @@ async def execute(binding, name, args, check, transport):
         api.state = await api.request("/state")
         if not row["actor"] or api.state["actor"] != row["actor"]:
             raise Denied("IDENTITY_CHANGED")
+        if name in {t.name for t in help.TOOLS}:
+            return await help.execute(api, name, args)
         if name in {t.name for t in work.TOOLS}:
             return await work.execute(api, name, args)
         return await employee.execute(api, name, args)

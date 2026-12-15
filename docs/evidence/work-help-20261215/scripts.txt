@@ -1,0 +1,13 @@
+test_application_can_evolve_without_upstream_equality (test_contract_boundaries.ContractBoundaryTests.test_application_can_evolve_without_upstream_equality) ... ok
+test_application_identity_and_ownership_are_independent (test_contract_boundaries.ContractBoundaryTests.test_application_identity_and_ownership_are_independent) ... ok
+test_application_reference_must_resolve_locally (test_contract_boundaries.ContractBoundaryTests.test_application_reference_must_resolve_locally) ... ok
+test_public_reference_is_checked_even_when_owned_elsewhere (test_contract_boundaries.ContractBoundaryTests.test_public_reference_is_checked_even_when_owned_elsewhere) ... ok
+test_public_runtime_field_change_is_rejected (test_contract_boundaries.ContractBoundaryTests.test_public_runtime_field_change_is_rejected) ... ok
+test_changed_point_qualifiers_run_without_backend_source (test_independent_development.IndependentDevelopmentTests.test_changed_point_qualifiers_run_without_backend_source) ... ok
+test_independent_qualifier_rejects_whitebox_selection (test_independent_development.IndependentDevelopmentTests.test_independent_qualifier_rejects_whitebox_selection) ... ok
+test_standalone_http_service_restart_keeps_organization (test_independent_development.IndependentDevelopmentTests.test_standalone_http_service_restart_keeps_organization) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.912s
+
+OK

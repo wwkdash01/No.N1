@@ -4,3 +4,9 @@
 .work-review p{margin:8px 0;line-height:1.55}
 .work-review button{justify-self:start}
 .work-history p,.work-summary p{overflow-wrap:anywhere;white-space:pre-wrap}
+.work-help{overflow-wrap:anywhere}
+.work-help section+section,.work-help article+article{border-top:1px solid var(--wb-line);margin-top:20px;padding-top:12px}
+.work-help h3{margin:12px 0}
+.work-help p{margin:8px 0;line-height:1.5;white-space:pre-wrap}
+.work-help form{margin-top:12px}
+.work-help form button{justify-self:start}

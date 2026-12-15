@@ -1,0 +1,48 @@
+{
+  "runtime": "synthetic",
+  "browser": "158.0.8127.91",
+  "trace": [
+    {
+      "action": "/questions/q1/reply",
+      "version": 4,
+      "round": 1,
+      "status": "answered",
+      "runtime": "waiting_input"
+    },
+    {
+      "action": "/approvals/refresh",
+      "version": 4,
+      "round": 1,
+      "status": "in_progress",
+      "run": "run-0"
+    },
+    {
+      "action": "/takeover",
+      "version": 5,
+      "round": 1,
+      "status": "takeover_pending",
+      "run": "run-0"
+    },
+    {
+      "action": "/takeover/reconcile",
+      "version": 6,
+      "round": 1,
+      "status": "awaiting_human",
+      "run": "run-0"
+    },
+    {
+      "action": "/handback",
+      "version": 7,
+      "round": 2,
+      "status": "assigned",
+      "run": null
+    },
+    {
+      "action": "/dispatch",
+      "version": 8,
+      "round": 2,
+      "status": "in_progress",
+      "run": "run-1"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+
+> non1-frontend@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ canonical paths do not encode roles or the supporting runtime (0.721458ms)
+✔ legacy fragments map only through the explicit alias table (0.077125ms)
+✔ trailing slash normalizes; unknown resources are not employees (0.037708ms)
+✔ employee secondary pages have independent canonical links (0.051458ms)
+✔ work and execution queries have separate links while legacy work bookmarks remain valid (0.046375ms)
+✔ retired approvals entry resolves to work without creating a business HIL page (0.0575ms)
+✔ department selection respects direct and subtree scope (0.466917ms)
+✔ search and employment status intersect with department scope (0.047917ms)
+✔ paths and move exclusions terminate for a malformed cycle (0.0625ms)
+✔ multiple affiliations match either department without duplicate people (0.036583ms)
+✔ revocation ends the session but operation refusals do not (0.637958ms)
+✔ a late success or refusal cannot update a newer session (0.080083ms)
+✔ version requirement input preserves ranges and rejects duplicate interfaces (0.643208ms)
+✔ configuration comparison reports changed fields without mutating snapshots (0.07725ms)
+✔ a catalog selection pins the ID and digest together without refreshing a previous choice (0.114666ms)
+✔ manual review requires a writable work item and verified artifacts for this run (0.327084ms)
+✔ approval and return require an explicit choice and a nonempty note (0.293917ms)
+✔ a returned round creates a stable rework intent without dispatch or retry (0.079459ms)
+✔ technical success requires separate supervisor business acceptance (0.518917ms)
+✔ business revision preserves old run and artifact and creates a new run (0.296542ms)
+✔ transport retry retains logical run, previous session and partial artifact (0.084ms)
+✔ stale observation never starts a new attempt or changes last-known phase (0.073708ms)
+✔ cancel request is not cancellation until execution confirmation (0.075709ms)
+✔ approval and business acceptance remain separate and role constrained (0.0645ms)
+✔ shared query and watermark drive list, counts, contributors and export (0.155708ms)
+✔ all four scenarios complete a new demo work through six observable phases (0.152375ms)
+✔ work states match No.N+1 application contract and prototype has no data service imports (0.90175ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.490833

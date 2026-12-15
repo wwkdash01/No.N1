@@ -2,6 +2,8 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import DetailTabs from '../../components/DetailTabs';
 import Drawer from '../../components/Drawer';
 import EmptyState from '../../components/EmptyState';
+import QuestionInbox from './QuestionInbox';
+import WorkHelp from './WorkHelp';
 import WorkKnowledge from './WorkKnowledge';
 import {WorkSpaces} from './SpacePanel';
 import PageActions from './PageActions';
@@ -18,11 +20,12 @@ type Work={id:string;version:number;state:string;raw_state:string;status:string;
 type Detail={work_item:Work;rounds:Work[];events:{sequence:number;kind:string;created:number;details:Record<string,unknown>}[];relations:{id:string;relation:string}[]};
 type Listing={items:Work[];total:number;offset:number;limit:number};
 const states:Record<string,[string,string]>={draft:['待分派','Unassigned'],assigned:['已分派','Assigned'],dispatching:['提交待对账','Submission pending'],in_progress:['执行中','In progress'],awaiting_review:['待确认','Awaiting confirmation'],changes_requested:['需返工','Changes requested'],completed:['已完成','Completed'],execution_failed:['执行失败','Execution failed'],takeover_pending:['接管待确认','Takeover pending'],awaiting_human:['等待人工处理','Awaiting human'],unknown:['未知状态','Unknown state']};
-const messages:Record<string,string>={WORK_ITEM_VERSION_CONFLICT:'工作版本已变化，请核对最新轮次和成果。',DECISION_CONFLICT:'本轮已有验收决定，请核对历史记录。',REWORK_IDEMPOTENCY_CONFLICT:'本次返工已提交，请核对最新轮次与目标。',REVIEW_EVIDENCE_CHANGED:'成果已变更，请更新执行状态并重新核对。',ADMIN_REQUIRED:'当前身份无权操作此工作。',DEPARTMENT_ACCESS_DENIED:'当前身份无权操作此部门的工作。',WORK_DEPARTMENT_MISMATCH:'请选择工作所属部门的员工。',EMPLOYEE_NOT_ACTIVE:'请先启用该数字员工。',UPSTREAM_UNCONFIRMED:'执行服务暂时不可达，保留最近已确认的状态。',ARTIFACT_INTEGRITY_FAILED:'成果校验未通过，工作尚未完成。',RESULT_EVIDENCE_REQUIRED:'执行已结束，但尚未取得可校验的成果。',EMPLOYEE_PUBLICATION_CHANGED:'员工配置已变化，请重新分派后提交。',LEGACY_WORK_READ_ONLY:'历史工作保留原有操作方式，此处提供查询。'};
+const messages:Record<string,string>={QUESTION_NOT_CURRENT:'问题已失效，请重新查询。',QUESTION_REPLY_CONFLICT:'回复与原请求不符，请核对问题和内容。',QUESTION_REPLY_DENIED:'执行服务未授权本次回复。',QUESTION_RECEIPT_MISMATCH:'尚未取得有效回执，请按原内容重试。',WORK_ITEM_VERSION_CONFLICT:'工作版本已变化，请核对最新轮次和成果。',DECISION_CONFLICT:'本轮已有验收决定，请核对历史记录。',REWORK_IDEMPOTENCY_CONFLICT:'本次返工已提交，请核对最新轮次与目标。',REVIEW_EVIDENCE_CHANGED:'成果已变更，请更新执行状态并重新核对。',ADMIN_REQUIRED:'当前身份无权操作此工作。',DEPARTMENT_ACCESS_DENIED:'当前身份无权操作此部门的工作。',WORK_DEPARTMENT_MISMATCH:'请选择工作所属部门的员工。',EMPLOYEE_NOT_ACTIVE:'请先启用该数字员工。',UPSTREAM_UNCONFIRMED:'执行服务暂时不可达，保留最近已确认的状态。',ARTIFACT_INTEGRITY_FAILED:'成果校验未通过，工作尚未完成。',RESULT_EVIDENCE_REQUIRED:'执行已结束，但尚未取得可校验的成果。',EMPLOYEE_PUBLICATION_CHANGED:'员工配置已变化，请重新分派后提交。',LEGACY_WORK_READ_ONLY:'历史工作保留原有操作方式，此处提供查询。'};
 
 export default function WorkPanel({api,en,admin,employees,departments,refreshSignal}:{api:Api;en:boolean;admin:boolean;employees:Employee[];departments:Department[];refreshSignal:unknown}){
   const t=(cn:string,english:string)=>en?english:cn;
   const [list,setList]=useState<Listing>({items:[],total:0,offset:0,limit:50});
+  const [inbox,setInbox]=useState(false);
   const [detailTab,setDetailTab]=useState('work');
   const [query,setQuery]=useState('');const [detail,setDetail]=useState<Detail|null>(null);
   const [creating,setCreating]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState('');
@@ -32,14 +35,15 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
   const label=(s:string)=>states[s]?.[en?1:0]||s;
   const active=employees.filter(e=>e.state==='active');
   async function perform(fn:()=>Promise<void>){if(busy)return;setBusy(true);setError('');try{await fn();await load();}catch(e){setError(e instanceof Error?e.message:'SERVICE_UNAVAILABLE');}finally{setBusy(false);}}
-  async function open(id:string){await perform(async()=>{setDetail(await api<Detail>('/work-items/'+id));setDetailTab('work');});}
+  async function open(id:string,tab='work'){await perform(async()=>{setDetail(await api<Detail>('/work-items/'+id));setDetailTab(tab);});}
   function close(){if(busy)return;if(dirty&&!window.confirm(t('放弃尚未保存的修改？','Discard unsaved changes?')))return;setCreating(false);setDetail(null);setDirty(false);setError('');}
   async function act(action:string,body:Record<string,unknown>={}){
     if(!detail||!admin||detail.work_item.read_only)return;
     const {id,version}=detail.work_item;
     await perform(async()=>{
       try{
-        const next=await api<Detail>(`/work-items/${id}/${action}`,{...body,expected_version:version});
+        const result=await api<Detail|{receipt_id:string}>(`/work-items/${id}/${action}`,{expected_version:version,...body});
+        const next='receipt_id' in result?await api<Detail>('/work-items/'+id):result;
         setDetail(next);
         if(next.work_item.version!==version)setDirty(false);
       }catch(e){
@@ -63,8 +67,9 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
   const step=admin&&row?reviewStep(row):null;
   const when=(v:number|null|undefined)=>v?new Date(v*1000).toLocaleString():t('尚未观测','Not observed');
   return <>
-    <PageActions>{admin&&<button className="wb-primary" disabled={busy} onClick={()=>{setKey(crypto.randomUUID());setCreating(true);setDirty(false);setError('');}}>{t('新建工作','New work')}</button>}</PageActions>
+    <PageActions><button disabled={busy} aria-expanded={inbox} onClick={()=>setInbox(!inbox)}>{t('待回复','Pending questions')}</button>{admin&&<button className="wb-primary" disabled={busy} onClick={()=>{setKey(crypto.randomUUID());setCreating(true);setDirty(false);setError('');}}>{t('新建工作','New work')}</button>}</PageActions>
     {!detail&&!creating&&alert}
+    {inbox&&!detail&&!creating&&<QuestionInbox api={api} en={en} open={id=>void open(id,'help')}/>}
     <form className="work-filters wb-card" aria-label={t('工作筛选','Work filters')} onSubmit={e=>{e.preventDefault();const p=new URLSearchParams();new FormData(e.currentTarget).forEach((v,k)=>{if(v)p.set(k,String(v));});setQuery(p.toString());}}>
       <label>{t('搜索工作','Search work')}<input name="q" placeholder={t('标题或编号','Title or ID')}/></label>
       <label>{t('状态','Status')}<select name="status"><option value="">{t('全部状态','All states')}</option>{Object.keys(states).map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label>
@@ -95,7 +100,13 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
       </button>}
       <button disabled={busy} onClick={close}>{t('关闭','Close')}</button>
     </>}>
-      {alert}<DetailTabs label={t('工作详情','Work details')} tabs={[{id:'work',label:t('工作与成果','Work & results')},{id:'events',label:t('事件记录','Events')+` (${detail.events.length})`}]} value={detailTab} onChange={setDetailTab}>
+      {alert}<DetailTabs label={t('工作详情','Work details')} tabs={[{id:'work',label:t('工作与成果','Work & results')},...(row.employee&&row.metadata?[{id:'help',label:t('求助与介入','Assistance')}]:[]),{id:'events',label:t('事件记录','Events')+` (${detail.events.length})`}]} value={detailTab} onChange={tab=>{
+        if(tab!==detailTab&&detailTab==='help'&&dirty){
+          if(!window.confirm(t('放弃尚未保存的修改？','Discard unsaved changes?')))return;
+          setDirty(false);
+        }
+        setDetailTab(tab);
+      }}>
       <div hidden={detailTab!=='work'}><section className="work-summary"><p><strong>{label(row.status)}</strong> · {t('第','Round ')}{row.round_number}{t('轮','')}</p><p>{row.round_goal||row.specification.goal}</p><dl><dt>{t('工作编号','Work ID')}</dt><dd>{row.id}</dd><dt>{t('数字员工','Employee')}</dt><dd>{employees.find(e=>e.id===row.employee)?.definition.name||row.employee||t('尚未分派','Unassigned')}</dd><dt>{t('登记输入','Registered input')}</dt><dd>{row.specification.sample}</dd><dt>{t('完成条件','Completion condition')}</dt><dd>{row.metadata?.completion==='result'?t('成果校验通过','Verified result'):row.metadata?.completion==='manual'?t('人工确认','Human confirmation'):t('沿用历史配置','Historical configuration')}</dd><dt>{t('期望完成时间','Due date')}</dt><dd>{row.metadata?.due_at?new Date(row.metadata.due_at).toLocaleString():t('未设置','Not set')}</dd><dt>{t('最近观测','Last observation')}</dt><dd>{when(row.metadata?.observed_at)}</dd></dl>{row.metadata?.observation_error&&<p role="status">{t('观测过期，当前展示最近已确认状态。','Observation is stale. Showing the last confirmed state.')}</p>}</section>
       <WorkSpaces api={api} en={en} workId={row.id}/>{row.read_only&&<p className="wb-muted">{t('此处仅可查看工作和成果。','This work and its results are read-only here.')}</p>}
       {admin&&!row.read_only&&<section className="work-operations">
@@ -131,7 +142,8 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
         </fieldset>
       </form>}
       {detail.relations.length>0&&<section><h3>{t('关联工作','Related work')}</h3>{detail.relations.map(x=><button key={x.relation+x.id} onClick={()=>void open(x.id)}>{x.relation} · {x.id}</button>)}</section>}
-      </div><div className="work-events" hidden={detailTab!=='events'}>{detail.events.length===0&&<p>{t('暂无事件记录。','No events recorded.')}</p>}{detail.events.map(e=><p key={e.sequence}><time>{when(e.created)}</time> · {e.kind}</p>)}</div></DetailTabs>
+      </div>{detailTab==='help'&&<WorkHelp key={row.id+'-'+row.version} api={api} en={en} row={row} writable={admin&&!row.read_only} busy={busy} act={act} dirty={setDirty}/>}
+      <div className="work-events" hidden={detailTab!=='events'}>{detail.events.length===0&&<p>{t('暂无事件记录。','No events recorded.')}</p>}{detail.events.map(e=><p key={e.sequence}><time>{when(e.created)}</time> · {e.kind}</p>)}</div></DetailTabs>
     </Drawer>}
   </>;
 }

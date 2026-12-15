@@ -39,6 +39,12 @@ class Client:
     async def submit(self, profile_id, sample_id, goal, **kwargs):
         return await asyncio.to_thread(self.sdk.submit, profile_id, sample_id, goal, **kwargs)
     async def get(self, run_id): return await asyncio.to_thread(self.sdk.get, run_id)
+    async def pending_question(self, run_id):
+        check(hasattr(self.sdk,'pending_question'),'QUESTION_SDK_REQUIRED')
+        return await asyncio.to_thread(self.sdk.pending_question,run_id)
+    async def reply(self, run_id, question_id, answer, **kwargs):
+        check(hasattr(self.sdk,'reply'),'QUESTION_SDK_REQUIRED')
+        return await asyncio.to_thread(self.sdk.reply,run_id,question_id,answer,**kwargs)
     async def cancel(self, run_id, *, expected_version):
         return await asyncio.to_thread(self.sdk.cancel, run_id, expected_version=expected_version)
     async def tools(self, run_id): return await asyncio.to_thread(self.sdk.tools, run_id)

@@ -1,0 +1,14 @@
+{
+  "registry": "ASGI",
+  "runtime": "loopback HTTP",
+  "executor": "synthetic",
+  "initial": "waiting_input",
+  "receipt": "queued",
+  "progress": "succeeded",
+  "refresh": "awaiting_confirmation",
+  "other_employee_status": 404,
+  "same_run": true,
+  "rounds": 1,
+  "replay_equal": true,
+  "reply_events": 1
+}

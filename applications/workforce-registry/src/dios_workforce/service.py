@@ -483,6 +483,8 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
     install_citations(router,state,actor,client)
     from .work_api import install as install_work
     install_work(router,state,actor,client)
+    from .questions import install as install_questions
+    install_questions(router,state,actor,client)
     from .intervention_api import install as install_interventions
     install_interventions(router,state,actor,client,config,approval_factory)
     app.include_router(router,prefix="/api/v1")
