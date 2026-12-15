@@ -21,6 +21,9 @@ class Grants(Strict):
 class Binding(Strict):
     member_id:str|None=None
     expected_version:int=Field(ge=0)
+class DispatchGrant(Strict):
+    enabled:bool
+    expected_version:int=Field(ge=0)
 class MembershipJob(Strict):
     department_id:str
     job_id:str|None=None
@@ -53,6 +56,14 @@ def install(router,state,actor,config):
     async def binding(id:str,value:Binding,who=Depends(actor)):
         async with state(who) as (_,o,access):
             access.require_hierarchy();return Authorization(o).bind(id,value.model_dump(),who,config)
+
+    @router.put('/authorization/operators/{id}/dispatch')
+    async def dispatch(id:str,value:DispatchGrant,who=Depends(actor)):
+        async with state(who) as (_,o,access):
+            access.require_hierarchy()
+            operator=next((op for op in config['operators'] if op['id']==id),None)
+            check(operator is not None,'UNKNOWN_OPERATOR')
+            return Authorization(o).grant_dispatch(operator,who,value.enabled,value.expected_version)
 
     @router.put('/members/{id}/jobs')
     async def jobs(id:str,value:MemberJobs,who=Depends(actor)):

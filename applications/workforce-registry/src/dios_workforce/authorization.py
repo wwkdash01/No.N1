@@ -11,6 +11,7 @@ class Authorization:
     def __init__(self,o):
         self.o,self.db=o,o.db
         self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS non1_dispatch_access(operator TEXT PRIMARY KEY,enabled INTEGER NOT NULL,version INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS non1_access_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,members TEXT NOT NULL,active INTEGER NOT NULL,version INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS non1_access_bindings(operator TEXT PRIMARY KEY,member_id TEXT,version INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS non1_access_grants(group_id TEXT PRIMARY KEY,grants TEXT NOT NULL,version INTEGER NOT NULL);
@@ -86,10 +87,25 @@ class Authorization:
         if global_admin:result.pop('department_ids',None)
         return result
 
+    def dispatch_access(self, operator, legacy=False):
+        row = self.db.execute('SELECT enabled,version FROM non1_dispatch_access WHERE operator=?',
+                              (operator['id'],)).fetchone()
+        return dict(enabled=bool(row[0]) if row else operator.get('allow_dispatch',legacy) is True,
+                    version=row[1] if row else 0)
+
+    def grant_dispatch(self, operator, actor, enabled, version):
+        check(operator['id'] != actor, 'SELF_ACCESS_BINDING_PROTECTED')
+        with self.db:
+            check(self.dispatch_access(operator)['version'] == version, 'ACCESS_VERSION_CONFLICT')
+            self.db.execute('INSERT OR REPLACE INTO non1_dispatch_access VALUES(?,?,?)',
+                            (operator['id'], enabled, version+1))
+            self.o.audit(actor,'access.dispatch.saved',operator['id'],dict(enabled=enabled))
+        return self.dispatch_access(operator)
+
     def view(self,config):
         bindings={r['operator']:dict(r) for r in self.db.execute('SELECT * FROM non1_access_bindings')}
         operators=[]
         for o in config['operators']:
             b=bindings.get(o['id']);effective=self.resolve(o)
-            operators.append(dict(id=o['id'],member_id=b['member_id'] if b else None,version=b['version'] if b else 0,mapped=bool(b),identity_kind='oidc' if o.get('oidc_subject') else 'bearer',role=effective['role'],department_ids=effective.get('department_ids'),write_department_ids=effective.get('write_department_ids',effective.get('department_ids') if effective['role']=='admin' else []),sources=effective.get('permission_sources',[])))
+            operators.append(dict(id=o['id'],dispatch=self.dispatch_access(o,not config.get('oidc')),member_id=b['member_id'] if b else None,version=b['version'] if b else 0,mapped=bool(b),identity_kind='oidc' if o.get('oidc_subject') else 'bearer',role=effective['role'],department_ids=effective.get('department_ids'),write_department_ids=effective.get('write_department_ids',effective.get('department_ids') if effective['role']=='admin' else []),sources=effective.get('permission_sources',[])))
         return dict(roles=ROLES,groups=self.groups(),operators=operators,history=[dict(r,detail=json.loads(r['detail'])) for r in self.db.execute("SELECT * FROM non1_audit WHERE action LIKE 'access.%' OR action='member.jobs.saved' ORDER BY id DESC LIMIT 50")])

@@ -181,11 +181,15 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
                 root=organization.root(config.get('organization'))
                 if require_initialized:check(root is not None, 'ORGANIZATION_SETUP_REQUIRED')
                 from .authorization import Authorization
-                effective=Authorization(organization).resolve(next(x for x in operators if x['id']==who))
+                operator=next(x for x in operators if x['id']==who)
+                authorization=Authorization(organization)
+                effective=authorization.resolve(operator)
                 if 'permission_sources' in effective and effective.get('department_ids')==[]:raise AccessDenied('NO_APPLICATION_ACCESS')
                 writing=getattr(who,'write',False)
                 if writing and effective['role']!='admin':raise AccessDenied('ADMIN_REQUIRED')
-                yield r,organization,Access(effective,write=writing)
+                access=Access(effective,write=writing)
+                access.dispatch_allowed=authorization.dispatch_access(operator,not oidc)['enabled']
+                yield r,organization,access
             finally:r.close()
 
     def client(account):
@@ -214,7 +218,7 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
             employee_ids=[x['id'] for x in employees]
             root=o.root()
             return dict(organization=root['name'] if root else '',organization_root=root,actor=who,role=access.role,
-                access=dict(department_ids=access.departments,write_department_ids=access.write_departments,manage_hierarchy=access.manage_hierarchy,sources=access.sources),
+                access=dict(dispatch_allowed=access.dispatch_allowed,department_ids=access.departments,write_department_ids=access.write_departments,manage_hierarchy=access.manage_hierarchy,sources=access.sources),
                 departments=departments,members=members,employees=employees,
                 employee_drafts=[d for d in o.employee_drafts() if (access.departments is None if d['department_id'] is None else access.allows(d['department_id']))],
                 deleted_departments=[dict(x,parent_id=x['parent_id'] if access.allows(x['parent_id']) else None,leader_id=None) for x in all_departments if x['deleted_at']] if access.manage_hierarchy else [],
@@ -447,6 +451,7 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
     async def submit(id:str,value:Run,who=Depends(actor)):
         async with state(who) as (r,o,access):
             access.require_employee(o,id)
+            if not access.dispatch_allowed:raise AccessDenied('DISPATCH_GRANT_REQUIRED')
             a=o.eligible(id)
             result=await r.submit(id,value.work_type,value.sample,value.goal,value.key,client(a['account']))
             key='work:'+id+':'+value.key

@@ -53,6 +53,21 @@ class WorkApiTests(unittest.IsolatedAsyncioTestCase):
         row=await self.create(mode);row=await self.action(row,'assign',employee='employee')
         return await self.action(row,'dispatch')
 
+    async def test_dispatch_grant(self):
+        self.config['operators'][0]['allow_dispatch']=False
+        row=await self.action(await self.create(),'assign',employee='employee')
+        await self.req('POST',f"/work-items/{row['id']}/dispatch",dict(expected_version=row['version']),status=403)
+        path='/authorization/operators/admin/dispatch'
+        grant=dict(enabled=True,expected_version=0)
+        await self.req('PUT',path,grant,status=409)
+        await self.req('PUT',path,grant,who='scoped',status=403)
+        self.config['operators'][2].pop('department_ids')
+        await self.req('PUT',path,grant,who='scoped')
+        await self.req('PUT',path,grant,who='scoped',status=409)
+        self.assertEqual(len(self.runtime.runs),0)
+        await self.action(row,'dispatch')
+        self.assertEqual(len(self.runtime.runs),1)
+
     async def test_create_dispatch_lost_receipt_restart_and_result_completion(self):
         row=await self.create();again=await self.req('POST','/work-items',self.payload);self.assertEqual(again['work_item']['id'],row['id'])
         await self.req('POST','/work-items',dict(self.payload,title='不同'),status=409)

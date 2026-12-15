@@ -193,6 +193,7 @@ def install(router,state,actor,client):
     async def dispatch(id:str,value:Version,who=Depends(actor)):
         async with state(who) as (r,o,access):
             b=Board(r,o,access);row,c=execution(b,o,id);o.eligible(row['employee'])
+            if not access.dispatch_allowed:raise AccessDenied('DISPATCH_GRANT_REQUIRED')
             if row['state']=='running' and row['run_id'] and row['version']==value.expected_version+1:return b.detail(id)
             await b.work.dispatch(id,c,expected_version=value.expected_version)
             b.audit(id,who,'dispatched');return b.detail(id)
