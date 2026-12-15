@@ -10,3 +10,4 @@
 {"client":"direct","user":"admin","resource":"dios","scope":"openid non1.read","http":401}
 {"client":"direct","user":"admin","resource":"workforce","scope":"openid","http":403}
 {"client":"web","user":"admin","iframe":"same origin","round":1,"observation":"SSE","draft_retained":true,"logout":true}
+{"client":"web","user":"admin","work":"work-2576089573fd267d4f415759de1514a4","round":1,"run":"9fe67bbf-ee3f-4abf-8e5b-0a6612bf33e9","before":"running","after":"awaiting_confirmation","version":4,"artifacts":2,"decision":null}

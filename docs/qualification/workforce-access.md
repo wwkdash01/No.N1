@@ -23,3 +23,7 @@ PYTHONPATH=applications/workforce-registry/tests python -m unittest discover -s 
 4. 隔离联验临时允许 direct 跟随。真实页面先打开再请求[新建](../evidence/workforce-access/follow-create.png)，再先发请求后开[分派页](../evidence/workforce-access/follow-assign.png)。两次页面回执均 200，工作版本为 2，员工正确，未产生业务运行。恢复仅 gateway 可跟随后，direct 携页面头拒绝。与外部宿主和真实网关的端到端结果单列，不能以本例替代。
 
 未在本组做跨站 Cookie 兼容性、真实浏览器长时续期、掉电一致性、真实跨系统账户切换或多实例压力验证。单进程队列的断线测试覆盖服务收到断开通知的情况。观察页每三秒核对可见版本，尚未验证大型组织数据量的开销。
+
+## 另一次跨平台派工的工作侧核对
+
+由外部宿主发起的独立测试工作，在管理员登录下只刷新一次。第一轮从运行中版本 3 进入待人工确认版本 4。核对 [页面](../evidence/workforce-access/pending.png) 的运行编号与派发结果一致，接口返回两个成果，未代替用户验收。这条记录仅验证工作侧状态和轮次，不证明宿主的所有授权路径。
