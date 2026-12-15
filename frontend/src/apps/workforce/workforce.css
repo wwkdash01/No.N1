@@ -140,3 +140,8 @@
 .non1-about-product dl{margin:24px 0}.non1-about-product dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--wb-line)}
 .non1-about-product dt{color:var(--wb-muted)}.non1-about-product dd{margin:0;overflow-wrap:anywhere}.non1-license-text{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.non1-license-text h1{font-size:18px}.non1-license-text h2{font-size:16px;margin-top:24px}
 @media(max-width:760px){.non1-about-product dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px}}
+.access-identities table {width:100%;border-collapse:collapse;text-align:left}
+.access-identities :is(th,td) {padding:12px 10px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);vertical-align:top}
+.access-identities td:last-child {min-width:10rem}
+.access-identities td button {margin:0 6px 6px 0}
+.access-identities small {display:block}
