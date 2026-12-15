@@ -1,0 +1,99 @@
+{
+  "runtime": "synthetic",
+  "browser": [
+    {
+      "action": "assign",
+      "work_runs": 0
+    },
+    {
+      "action": "dispatch",
+      "work_runs": 1
+    },
+    {
+      "action": "refresh",
+      "work_runs": 1
+    },
+    {
+      "action": "confirm",
+      "work_runs": 1
+    },
+    {
+      "action": "rework",
+      "work_runs": 1
+    },
+    {
+      "action": "dispatch",
+      "work_runs": 2
+    },
+    {
+      "action": "refresh",
+      "work_runs": 2
+    },
+    {
+      "action": "confirm",
+      "work_runs": 2
+    }
+  ],
+  "api_checks": [
+    {
+      "role": "reader",
+      "action": "dispatch",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "role": "reader",
+      "action": "confirm",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "role": "reader",
+      "action": "rework",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "role": "reader",
+      "action": "dispatch",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "role": "reader",
+      "action": "confirm",
+      "status": 403,
+      "error": "ADMIN_REQUIRED"
+    },
+    {
+      "role": "admin",
+      "action": "refresh",
+      "status": 409,
+      "error": "WORK_ITEM_VERSION_CONFLICT"
+    },
+    {
+      "role": "admin",
+      "action": "confirm",
+      "status": 200,
+      "error": null
+    },
+    {
+      "role": "admin",
+      "action": "confirm",
+      "status": 409,
+      "error": "DECISION_CONFLICT"
+    },
+    {
+      "role": "admin",
+      "action": "rework",
+      "status": 200,
+      "error": null
+    },
+    {
+      "role": "admin",
+      "action": "rework",
+      "status": 409,
+      "error": "REWORK_IDEMPOTENCY_CONFLICT"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import DetailTabs from '../../components/DetailTabs';
 import Drawer from '../../components/Drawer';
 import EmptyState from '../../components/EmptyState';
 import QuestionInbox from './QuestionInbox';
+import WorkEventList from './WorkEventList';
 import WorkHelp from './WorkHelp';
 import WorkKnowledge from './WorkKnowledge';
 import {WorkSpaces} from './SpacePanel';
@@ -16,7 +17,7 @@ type Department={can_manage?:boolean;id:string;name:string;active:number};
 type Artifact={id:string;digest:string;size:number};
 type Work={id:string;version:number;state:string;raw_state:string;status:string;employee:string|null;run_id:string|null;round_number:number;round_goal:string|null;
   specification:{title:string;goal:string;kind:string;sample:string};evidence:{run_id:string;artifacts:Artifact[]}|null;decision:{decision:string;note:string;actor?:string;mode?:string}|null;
-  read_only:boolean;metadata:{department_id:string;completion:string;due_at:string|null;observed_at:number|null;observation_error:string|null}|null};
+  read_only:boolean;metadata:{department_id:string;created_by?:string;completion:string;due_at:string|null;observed_at:number|null;observation_error:string|null}|null};
 type Detail={work_item:Work;rounds:Work[];events:{sequence:number;kind:string;created:number;details:Record<string,unknown>}[];relations:{id:string;relation:string}[]};
 type Listing={items:Work[];total:number;offset:number;limit:number};
 const states:Record<string,[string,string]>={draft:['待分派','Unassigned'],assigned:['已分派','Assigned'],dispatching:['提交待对账','Submission pending'],in_progress:['执行中','In progress'],awaiting_review:['待确认','Awaiting confirmation'],changes_requested:['需返工','Changes requested'],completed:['已完成','Completed'],execution_failed:['执行失败','Execution failed'],takeover_pending:['接管待确认','Takeover pending'],awaiting_human:['等待人工处理','Awaiting human'],unknown:['未知状态','Unknown state']};
@@ -105,7 +106,23 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
           if(!window.confirm(t('放弃尚未保存的修改？','Discard unsaved changes?')))return;
           setDirty(false);
         }
-        setDetailTab(tab);
+        if(tab!=='events'){setDetailTab(tab);return;}
+        // Recheck the current work scope before exposing event attribution.
+        void perform(async()=>{
+          try{
+            const latest=await api<Detail>('/work-items/'+row.id);
+            if(latest.work_item.read_only||latest.work_item.version!==row.version)setDirty(false);
+            setDetail(latest);
+            setDetailTab('events');
+          }catch(e){
+            if(e instanceof Error&&e.message==='DEPARTMENT_ACCESS_DENIED'){
+              setDetail(null);setDirty(false);setInbox(false);
+              setList(prev=>({...prev,items:[],total:0}));
+              await load();
+            }
+            throw e;
+          }
+        });
       }}>
       <div hidden={detailTab!=='work'}><section className="work-summary"><p><strong>{label(row.status)}</strong> · {t('第','Round ')}{row.round_number}{t('轮','')}</p><p>{row.round_goal||row.specification.goal}</p><dl><dt>{t('工作编号','Work ID')}</dt><dd>{row.id}</dd><dt>{t('数字员工','Employee')}</dt><dd>{employees.find(e=>e.id===row.employee)?.definition.name||row.employee||t('尚未分派','Unassigned')}</dd><dt>{t('登记输入','Registered input')}</dt><dd>{row.specification.sample}</dd><dt>{t('完成条件','Completion condition')}</dt><dd>{row.metadata?.completion==='result'?t('成果校验通过','Verified result'):row.metadata?.completion==='manual'?t('人工确认','Human confirmation'):t('沿用历史配置','Historical configuration')}</dd><dt>{t('期望完成时间','Due date')}</dt><dd>{row.metadata?.due_at?new Date(row.metadata.due_at).toLocaleString():t('未设置','Not set')}</dd><dt>{t('最近观测','Last observation')}</dt><dd>{when(row.metadata?.observed_at)}</dd></dl>{row.metadata?.observation_error&&<p role="status">{t('观测过期，当前展示最近已确认状态。','Observation is stale. Showing the last confirmed state.')}</p>}</section>
       <WorkSpaces api={api} en={en} workId={row.id}/>{row.read_only&&<p className="wb-muted">{t('此处仅可查看工作和成果。','This work and its results are read-only here.')}</p>}
@@ -143,7 +160,9 @@ export default function WorkPanel({api,en,admin,employees,departments,refreshSig
       </form>}
       {detail.relations.length>0&&<section><h3>{t('关联工作','Related work')}</h3>{detail.relations.map(x=><button key={x.relation+x.id} onClick={()=>void open(x.id)}>{x.relation} · {x.id}</button>)}</section>}
       </div>{detailTab==='help'&&<WorkHelp key={row.id+'-'+row.version} api={api} en={en} row={row} writable={admin&&!row.read_only} busy={busy} act={act} dirty={setDirty}/>}
-      <div className="work-events" hidden={detailTab!=='events'}>{detail.events.length===0&&<p>{t('暂无事件记录。','No events recorded.')}</p>}{detail.events.map(e=><p key={e.sequence}><time>{when(e.created)}</time> · {e.kind}</p>)}</div></DetailTabs>
+      {detailTab==='events'&&<WorkEventList en={en} workId={row.id} manage={admin&&!row.read_only}
+        creator={row.metadata?.created_by} events={detail.events} rounds={detail.rounds}/>}
+      </DetailTabs>
     </Drawer>}
   </>;
 }

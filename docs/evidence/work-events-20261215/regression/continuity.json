@@ -1,0 +1,65 @@
+{
+  "runtime": "synthetic",
+  "before_submissions": 2,
+  "phases": {
+    "before": {
+      "terminal_runs": 2,
+      "new_submissions": 0,
+      "denials": {
+        "reader": {
+          "status": 403,
+          "error": "ADMIN_REQUIRED"
+        },
+        "other_department": {
+          "status": 403,
+          "error": "DEPARTMENT_ACCESS_DENIED"
+        }
+      }
+    },
+    "replacement": {
+      "terminal_runs": 2,
+      "new_submissions": 0,
+      "denials": {
+        "reader": {
+          "status": 403,
+          "error": "ADMIN_REQUIRED"
+        },
+        "other_department": {
+          "status": 403,
+          "error": "DEPARTMENT_ACCESS_DENIED"
+        },
+        "retired_operator": {
+          "status": 401,
+          "error": null
+        },
+        "different_principal": {
+          "status": 409,
+          "error": "EMPLOYEE_IDENTITY_MISMATCH"
+        }
+      }
+    },
+    "return": {
+      "terminal_runs": 2,
+      "new_submissions": 0,
+      "denials": {
+        "reader": {
+          "status": 403,
+          "error": "ADMIN_REQUIRED"
+        },
+        "other_department": {
+          "status": 403,
+          "error": "DEPARTMENT_ACCESS_DENIED"
+        },
+        "retired_operator": {
+          "status": 401,
+          "error": null
+        },
+        "different_principal": {
+          "status": 409,
+          "error": "EMPLOYEE_IDENTITY_MISMATCH"
+        }
+      }
+    }
+  },
+  "unsupported_preflight": "E2AG_REQUIRED"
+}

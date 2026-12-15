@@ -1,0 +1,41 @@
+
+> non1-frontend@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ canonical paths do not encode roles or the supporting runtime (0.5875ms)
+✔ legacy fragments map only through the explicit alias table (0.057584ms)
+✔ trailing slash normalizes; unknown resources are not employees (0.027ms)
+✔ employee secondary pages have independent canonical links (0.037708ms)
+✔ work and execution queries have separate links while legacy work bookmarks remain valid (0.034042ms)
+✔ retired approvals entry resolves to work without creating a business HIL page (0.036625ms)
+✔ department selection respects direct and subtree scope (0.58025ms)
+✔ search and employment status intersect with department scope (0.068459ms)
+✔ paths and move exclusions terminate for a malformed cycle (0.096459ms)
+✔ multiple affiliations match either department without duplicate people (0.0485ms)
+✔ revocation ends the session but operation refusals do not (0.657583ms)
+✔ a late success or refusal cannot update a newer session (0.080917ms)
+✔ version requirement input preserves ranges and rejects duplicate interfaces (0.654ms)
+✔ configuration comparison reports changed fields without mutating snapshots (0.065042ms)
+✔ a catalog selection pins the ID and digest together without refreshing a previous choice (0.0915ms)
+✔ link the recorded round and the source round of older approval observations (0.5735ms)
+✔ allow only explicit application identities for managers (0.084584ms)
+✔ manual review requires a writable work item and verified artifacts for this run (0.276625ms)
+✔ approval and return require an explicit choice and a nonempty note (0.249916ms)
+✔ a returned round creates a stable rework intent without dispatch or retry (0.07375ms)
+✔ technical success requires separate supervisor business acceptance (0.423959ms)
+✔ business revision preserves old run and artifact and creates a new run (0.246417ms)
+✔ transport retry retains logical run, previous session and partial artifact (0.0625ms)
+✔ stale observation never starts a new attempt or changes last-known phase (0.054292ms)
+✔ cancel request is not cancellation until execution confirmation (0.039916ms)
+✔ approval and business acceptance remain separate and role constrained (0.046958ms)
+✔ shared query and watermark drive list, counts, contributors and export (0.106625ms)
+✔ all four scenarios complete a new demo work through six observable phases (0.352542ms)
+✔ work states match No.N+1 application contract and prototype has no data service imports (0.882125ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.922709

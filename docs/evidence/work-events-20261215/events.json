@@ -1,0 +1,42 @@
+{
+  "runtime": "synthetic",
+  "browser": "158.0.8127.91",
+  "id": "work-dfcf654602bd30d107ce6ff6c6f8d3e8",
+  "trace": [
+    {
+      "role": "scoped",
+      "status": 403,
+      "visible": 0
+    },
+    {
+      "role": "reader",
+      "round": 1,
+      "run": "run-0",
+      "actor": null
+    },
+    {
+      "role": "reader",
+      "round": 2,
+      "run": "run-1",
+      "actor": null
+    },
+    {
+      "role": "admin",
+      "round": 1,
+      "run": "run-0",
+      "actor": "reviewer"
+    },
+    {
+      "role": "admin",
+      "round": 2,
+      "run": "run-1",
+      "actor": "admin"
+    },
+    {
+      "role": "admin",
+      "revoked": true,
+      "status": 403,
+      "visible": 0
+    }
+  ]
+}
