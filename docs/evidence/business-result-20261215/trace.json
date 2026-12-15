@@ -1,0 +1,353 @@
+{
+  "worker": "synthetic",
+  "business": "in-memory MCP",
+  "trace": [
+    {
+      "session_actor": "admin"
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 0
+      }
+    },
+    {
+      "work": 0,
+      "runs": 0,
+      "documents": 0
+    },
+    {
+      "tool": "save_document",
+      "actor": "operator",
+      "input": {
+        "key": "direct",
+        "text": "Sample"
+      },
+      "output": {
+        "id": "document-direct",
+        "actor": "operator",
+        "text": "Sample"
+      }
+    },
+    {
+      "tool": "save_document",
+      "actor": "operator",
+      "input": {
+        "key": "direct",
+        "text": "Sample"
+      },
+      "output": {
+        "id": "document-direct",
+        "actor": "operator",
+        "text": "Sample"
+      }
+    },
+    {
+      "tool": "save_document",
+      "actor": "operator",
+      "input": {
+        "key": "direct",
+        "text": "Changed"
+      },
+      "output": {
+        "error": "KEY_CONFLICT"
+      }
+    },
+    {
+      "tool": "save_document",
+      "actor": "reader",
+      "input": {
+        "key": "direct",
+        "text": "Sample"
+      },
+      "output": {
+        "error": "FORBIDDEN"
+      }
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 0
+      }
+    },
+    {
+      "work": 0,
+      "runs": 0,
+      "documents": 1
+    },
+    {
+      "tool": "non1_create_work",
+      "input": {
+        "key": "assigned",
+        "title": "Verify document",
+        "goal": "Prepare sample",
+        "department_id": "dept-0b4fb148642849d3b51e07028913a881",
+        "work_type": "review",
+        "sample": "first-item"
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": null,
+        "state": "created",
+        "version": 1,
+        "round_number": 1,
+        "run_id": null
+      }
+    },
+    {
+      "tool": "non1_create_work",
+      "input": {
+        "key": "assigned",
+        "title": "Verify document",
+        "goal": "Prepare sample",
+        "department_id": "dept-0b4fb148642849d3b51e07028913a881",
+        "work_type": "review",
+        "sample": "first-item"
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": null,
+        "state": "created",
+        "version": 1,
+        "round_number": 1,
+        "run_id": null
+      }
+    },
+    {
+      "tool": "non1_assign_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "expected_version": 1
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "state": "bound",
+        "version": 2,
+        "round_number": 1,
+        "run_id": null
+      }
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 1
+      }
+    },
+    {
+      "work": 1,
+      "runs": 0,
+      "documents": 1
+    },
+    {
+      "session_actor": "reader"
+    },
+    {
+      "tool": "non1_create_work",
+      "input": {
+        "key": "denied",
+        "title": "Verify document",
+        "goal": "Prepare sample",
+        "department_id": "dept-0b4fb148642849d3b51e07028913a881",
+        "work_type": "review",
+        "sample": "first-item"
+      },
+      "output": {
+        "error": "ADMIN_REQUIRED",
+        "status": 403
+      }
+    },
+    {
+      "tool": "non1_dispatch_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "expected_version": 2
+      },
+      "output": {
+        "error": "ADMIN_REQUIRED",
+        "status": 403
+      }
+    },
+    {
+      "session_actor": "scoped"
+    },
+    {
+      "tool": "non1_get_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7"
+      },
+      "output": {
+        "error": "DEPARTMENT_ACCESS_DENIED",
+        "status": 403
+      }
+    },
+    {
+      "tool": "non1_dispatch_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "expected_version": 2
+      },
+      "output": {
+        "error": "DEPARTMENT_ACCESS_DENIED",
+        "status": 403
+      }
+    },
+    {
+      "session_actor": "admin"
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 1
+      }
+    },
+    {
+      "work": 1,
+      "runs": 0,
+      "documents": 1
+    },
+    {
+      "tool": "save_document",
+      "actor": "employee",
+      "input": {
+        "key": "assigned",
+        "text": "Prepare sample"
+      },
+      "output": {
+        "id": "document-assigned",
+        "actor": "employee",
+        "text": "Prepare sample"
+      }
+    },
+    {
+      "tool": "save_document",
+      "actor": "employee",
+      "input": {
+        "key": "assigned",
+        "text": "Prepare sample"
+      },
+      "output": {
+        "id": "document-assigned",
+        "actor": "employee",
+        "text": "Prepare sample"
+      }
+    },
+    {
+      "tool": "non1_dispatch_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "expected_version": 2
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "state": "running",
+        "version": 3,
+        "round_number": 1,
+        "run_id": "run-0"
+      }
+    },
+    {
+      "tool": "non1_dispatch_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "expected_version": 2
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "state": "running",
+        "version": 3,
+        "round_number": 1,
+        "run_id": "run-0"
+      }
+    },
+    {
+      "tool": "non1_refresh_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "expected_version": 3
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "state": "awaiting_confirmation",
+        "version": 4,
+        "round_number": 1,
+        "run_id": "run-0"
+      }
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 1
+      }
+    },
+    {
+      "work": 1,
+      "runs": 1,
+      "documents": 2
+    },
+    {
+      "session_actor": "admin"
+    },
+    {
+      "tool": "non1_get_work",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7"
+      },
+      "output": {
+        "id": "work-7034ae184327010d89444463d8b704f7",
+        "employee": "employee",
+        "state": "awaiting_confirmation",
+        "version": 4,
+        "round_number": 1,
+        "run_id": "run-0"
+      }
+    },
+    {
+      "tool": "non1_get_artifact",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "round_number": 1,
+        "artifact_id": "result"
+      },
+      "output": {
+        "text": "{\"id\": \"document-assigned\", \"actor\": \"employee\", \"text\": \"Prepare sample\"}"
+      }
+    },
+    {
+      "tool": "non1_list_work",
+      "input": {},
+      "output": {
+        "total": 1
+      }
+    },
+    {
+      "work": 1,
+      "runs": 1,
+      "documents": 2
+    },
+    {
+      "session_actor": "scoped"
+    },
+    {
+      "tool": "non1_get_artifact",
+      "input": {
+        "work_id": "work-7034ae184327010d89444463d8b704f7",
+        "round_number": 1,
+        "artifact_id": "result"
+      },
+      "output": {
+        "error": "DEPARTMENT_ACCESS_DENIED",
+        "status": 403
+      }
+    }
+  ]
+}
