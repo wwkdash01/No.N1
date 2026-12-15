@@ -12,3 +12,15 @@ test('configuration comparison reports changed fields without mutating snapshots
  const next={...old,audience:'Support'};
  assert.deepEqual(changedFields(next,old),['audience']);assert.equal(old.audience,'Engineering');
 });
+test('a catalog selection pins the ID and digest together without refreshing a previous choice',async()=>{
+ const {profileReference,isCurrentProfile}=await import('../src/apps/workforce/templateModel.ts');
+ const first=[{id:'review',profile_digest:'a'.repeat(64)}];
+ const next=[{id:'review',profile_digest:'b'.repeat(64)}];
+ const row=profileReference(first,'review');
+ assert.deepEqual(row,{profile_id:'review',profile_digest:'a'.repeat(64)});
+ assert.equal(isCurrentProfile(first,row),true);
+ assert.equal(isCurrentProfile(next,row),false);
+ assert.equal(isCurrentProfile([],row),false);
+ assert.equal(row.profile_digest,'a'.repeat(64));
+ assert.deepEqual(profileReference(first,'unknown'),{profile_id:'',profile_digest:''});
+});

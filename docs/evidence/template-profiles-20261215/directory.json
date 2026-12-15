@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "suite": "independent-application",
+  "application": "dios-directory-bridge==0.3.0",
+  "tests_run": 21,
+  "skipped": 0,
+  "selected_tests": [
+    "test_mapping",
+    "test_sync"
+  ],
+  "cases": [
+    {
+      "test": "test_mapping.MappingTests.test_deterministic_union_and_noop_after_publish",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_disabled_and_deleted_user_clear_profile_authority",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_duplicate_json_and_oversized_input_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_duplicate_unknown_and_nested_members_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_group_id_not_display_name_or_user_claim_controls_access",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_invalid_grants_fail_without_partial_plan",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_partial_stale_wrong_source_or_future_snapshots_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_policy_namespace_credentials_and_duplicate_owner_rejected",
+      "state": "passed"
+    },
+    {
+      "test": "test_mapping.MappingTests.test_role_removal_preserves_other_roles_and_input",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_auth_failure_and_redirect_do_not_clear_permissions",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_conditional_reads_noop_and_private_minimal_cache",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_deactivation_removal_deletion_and_reenable",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_default_missing_rejects_and_partial_read_never_publishes",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_duplicate_trigger_and_inherited_owner_lock",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_lost_receipt_restart_replays_same_expected_revision",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_missing_group_members_and_nested_groups_are_errors",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_namespace_and_expired_observation_reject",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_outage_and_rate_limit_preserve_checkpoint_then_resume",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_pending_grant_not_replayed_after_directory_revocation",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_runtime_command_retains_lock_after_parent_releases_it",
+      "state": "passed"
+    },
+    {
+      "test": "test_sync.SyncTests.test_total_timeout_invalid_304_and_unconfirmed_deletion",
+      "state": "passed"
+    }
+  ],
+  "duration_seconds": 6.481,
+  "installed_module_sha256": "db210c81359f72b6dc7908ab335b4df155ce3914faf735d61658e19682eccd0c",
+  "source_hashes": {
+    "scripts/qualify_application.py": "8bb86d6001a6135e18e9a197764e72695ab2383c9da4a6f08c70729fce3eb8d5",
+    "applications/directory-bridge/tests/test_mapping.py": "01f9c84085fb561e8a11f999f48cd369c0e77d89ded013249a69cebd7d0782b4",
+    "applications/directory-bridge/tests/test_sync.py": "ddf5c1abedf227ab403dc2651318369c888fa7fc555139d4db6357c3e25d8052"
+  },
+  "conditions": {
+    "storage": "isolated application state",
+    "dependencies": "installed packages and public SDK; backend imports rejected",
+    "external_services": "contract test doubles and local synthetic services"
+  },
+  "not_qualified": [
+    "DiOS Worker/E2AG execution enforcement",
+    "live enterprise directory/IdP",
+    "DiOS-owned joint cases; HQIT/DiOS scripts/qualify_non1_joint.py"
+  ]
+}

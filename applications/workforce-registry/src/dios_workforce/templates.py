@@ -1,14 +1,17 @@
 """Versioned No.N1 template configuration; execution authority remains in DiOS."""
 import json
+import re
 import time
 from fastapi import Depends
 from packaging.specifiers import InvalidSpecifier
+from packaging.version import InvalidVersion
 from pydantic import Field
-from .registry import check, definition, digest, encoded
+from .registry import RegistryError, check, definition, digest, encoded, identifier, principal, validate_binding
 from .service import Strict
 
 class TemplateWrite(Strict):
     definition: dict
+    profile_account: str|None=Field(default=None,min_length=1)
     expected_version: str|None=None
 
 class TemplateCreate(TemplateWrite):
@@ -70,19 +73,77 @@ class Catalog:
             self.o.audit(actor,'template.saved',key,dict(revision=revision,fingerprint=digest(value)))
         return self.view(key)
 
-def install(router,state,actor,config):
+def require_account(o, access, account, config):
+    access.require_hierarchy()
+    access.require_account(account, config['accounts'])
+    check(not o.db.execute('SELECT 1 FROM non1_assignments WHERE account=?', (account,)).fetchone(),
+          'ACCOUNT_ALREADY_ASSIGNED')
+
+
+async def profile_catalog(runtime, bindings=None):
+    identity = await runtime.identity()
+    principal(identity)
+    contracts = await runtime.runtime_contract()
+    profiles = await runtime.profiles()
+    rows = {row['id']: row for row in profiles}
+    check(len(rows) == len(profiles), 'INVALID_PROFILE_CATALOG')
+    if bindings is not None:
+        for binding in bindings.values():
+            validate_binding(rows.get(binding['profile_id']), binding, identity, contracts)
+        return
+    choices = []
+    for key, row in rows.items():
+        fingerprint = row.get('profile_digest')
+        if not isinstance(fingerprint, str) or not re.fullmatch('[0-9a-f]{64}', fingerprint):
+            continue
+        try:
+            identifier(key)
+            validate_binding(row, dict(profile_digest=fingerprint, requires={}), identity, contracts)
+        except RegistryError:
+            continue
+        choices.append(dict(id=key, profile_digest=fingerprint))
+    return choices
+
+
+def install(router,state,actor,config,client):
+    async def lookup(who, account, value=None):
+        # Keep network calls outside the registry lock. Recheck local scope on return.
+        async with state(who) as (_,o,access):
+            require_account(o, access, account, config)
+        bindings = None
+        if value is not None:
+            try:bindings = definition(value)['bindings']
+            except InvalidSpecifier:check(False, 'INVALID_REQUIREMENTS')
+        runtime = client(account)
+        try:
+            return await profile_catalog(runtime, bindings)
+        except (KeyError, TypeError, AttributeError, InvalidVersion) as exc:
+            raise RegistryError('INVALID_PROFILE_CATALOG') from exc
+
+    @router.get('/template-profiles')
+    async def profiles(account:str, who=Depends(actor)):
+        choices = await lookup(who, account)
+        async with state(who) as (_,o,access):
+            require_account(o, access, account, config)
+            return choices
+
     @router.get('/job-templates/{id}')
     async def detail(id:str,who=Depends(actor)):
         async with state(who) as (_,o,__):return Catalog(o,config['templates']).history(id)
 
-    @router.post('/job-templates')
-    async def create(value:TemplateCreate,who=Depends(actor)):
+    async def save(key, value, who, creating):
+        if value.profile_account is not None:
+            await lookup(who, value.profile_account, value.definition)
         async with state(who) as (_,o,access):
             access.require_hierarchy()
-            return Catalog(o,config['templates']).save(value.id,value.definition,value.expected_version,who,True)
+            if value.profile_account is not None:
+                require_account(o, access, value.profile_account, config)
+            return Catalog(o,config['templates']).save(key,value.definition,value.expected_version,who,creating)
+
+    @router.post('/job-templates')
+    async def create(value:TemplateCreate,who=Depends(actor)):
+        return await save(value.id, value, who, True)
 
     @router.put('/job-templates/{id}')
     async def update(id:str,value:TemplateWrite,who=Depends(actor)):
-        async with state(who) as (_,o,access):
-            access.require_hierarchy()
-            return Catalog(o,config['templates']).save(id,value.definition,value.expected_version,who)
+        return await save(id, value, who, False)

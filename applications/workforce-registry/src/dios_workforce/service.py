@@ -467,7 +467,7 @@ def create_app(config, *, client_factory=Client, admin_factory=Admin, approval_f
     from .authorization_api import install as install_authorization
     install_authorization(router,state,actor,config)
     from .templates import install as install_templates
-    install_templates(router,state,actor,config)
+    install_templates(router,state,actor,config,client)
     from .jobs import install as install_jobs
     install_jobs(router,state,actor,config)
     from .employee_lifecycle import install

@@ -11,3 +11,12 @@ export function parseRequirements(text:string):Record<string,string>{
 }
 export function referenceLines(text:string){return [...new Set(text.split('\n').map(x=>x.trim()).filter(Boolean))];}
 export function changedFields(current:TemplateDefinition,previous?:TemplateDefinition){return Object.keys(current).filter(k=>!previous||JSON.stringify(current[k as keyof TemplateDefinition]??null)!==JSON.stringify(previous[k as keyof TemplateDefinition]??null));}
+
+export type ProfileChoice={id:string;profile_digest:string};
+export function profileReference(choices:ProfileChoice[],id:string){
+ const selected=choices.find(profile=>profile.id===id);
+ return {profile_id:selected?.id??'',profile_digest:selected?.profile_digest??''};
+}
+export function isCurrentProfile(choices:ProfileChoice[],binding:Pick<Binding,'profile_id'|'profile_digest'>){
+ return choices.some(profile=>profile.id===binding.profile_id&&profile.profile_digest===binding.profile_digest);
+}

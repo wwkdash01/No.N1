@@ -60,6 +60,17 @@ def principal(view):
     return {key: view["principal"][key] for key in ("issuer", "scope", "id", "subject", "actor")}
 
 
+def validate_binding(row, binding, identity, contracts):
+    check(row is not None, "PROFILE_NOT_AVAILABLE")
+    check(row["profile_digest"] == binding["profile_digest"], "PROFILE_VERSION_CONFLICT")
+    check(row["governance"] == "e2ag" and row["policy_configured"], "E2AG_REQUIRED")
+    check({"run.submit", "run.read"} <= set(identity["profiles"].get(row["id"], [])), "EMPLOYEE_SUBMISSION_DENIED")
+    protocol = {"managed-process": "jsonl-v1", "remote-a2a": "a2a-0.3-jsonrpc"}.get(row["execution_kind"])
+    actual = dict(contracts["interfaces"], **contracts.get("execution_interfaces", {}).get(protocol, {}))
+    for name, spec in list(binding["requires"].items()) + [("profile-precondition", ">=1,<2"), ("e2ag-work", ">=1,<2")]:
+        check(name in actual and Version(actual[name]) in SpecifierSet(spec), "REQUIRED_CAPABILITY_UNSUPPORTED")
+
+
 async def validate(value, client, expected_identity):
     identity = await client.identity()
     check(principal(identity) == expected_identity, "EMPLOYEE_IDENTITY_MISMATCH")
@@ -68,14 +79,7 @@ async def validate(value, client, expected_identity):
     report = {}
     for kind, binding in value["bindings"].items():
         row = catalog.get(binding["profile_id"])
-        check(row is not None, "PROFILE_NOT_AVAILABLE")
-        check(row["profile_digest"] == binding["profile_digest"], "PROFILE_VERSION_CONFLICT")
-        check(row["governance"] == "e2ag" and row["policy_configured"], "E2AG_REQUIRED")
-        check({"run.submit", "run.read"} <= set(identity["profiles"].get(row["id"], [])), "EMPLOYEE_SUBMISSION_DENIED")
-        protocol = {"managed-process": "jsonl-v1", "remote-a2a": "a2a-0.3-jsonrpc"}.get(row["execution_kind"])
-        actual = dict(contracts["interfaces"], **contracts.get("execution_interfaces", {}).get(protocol, {}))
-        for name, spec in list(binding["requires"].items()) + [("profile-precondition", ">=1,<2"), ("e2ag-work", ">=1,<2")]:
-            check(name in actual and Version(actual[name]) in SpecifierSet(spec), "REQUIRED_CAPABILITY_UNSUPPORTED")
+        validate_binding(row, binding, identity, contracts)
         report[kind] = {key: row.get(key) for key in ("id", "profile_digest", "revision_ref", "deployment_id", "implementation")}
     return report
 
