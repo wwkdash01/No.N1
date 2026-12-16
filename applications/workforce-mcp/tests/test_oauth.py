@@ -19,18 +19,22 @@ class OAuthTests(Harness):
         self.url = self.origin + "/workforce/mcp"
         for operator in f.config["operators"]:
             operator["oidc_subject"] = "sub-" + operator["id"]
+        gateway = f.path / "gateway"
+        gateway.write_text("g"*40)
+        gateway.chmod(0o600)
         f.config.update(oidc=dict(issuer=self.issuer, public_url=self.origin,
                                   client_id="web", base_path="/workforce", client_secret_file=secret),
-                        workforce_oauth=dict(clients=["test"], follow_clients=["test"],
+                        workforce_oauth=dict(endpoint=self.issuer+"/oauth/introspect", client_id="non1",
+                                             follow_secret_file=str(gateway), clients=["test"], follow_clients=["test"],
                                              client_secret_file=secret))
         self.claims = dict(active=True, iss=self.issuer, sub="sub-admin", client_id="test",
-                           scope="openid non1.read non1.write", aud=self.url, exp=time.time()+60)
+                           scope="non1.read non1.write", aud=self.url, exp=time.time()+60)
         self.app = create_app(f.config, client_factory=lambda account: f.runtime)
         original = httpx.AsyncClient.post
 
         async def post(client, url, **kwargs):
-            if url == self.issuer + "/protocol/openid-connect/token/introspect":
-                self.assertEqual(kwargs["auth"][0], "https%3A%2F%2Fnon1.example%2Fworkforce%2Fmcp")
+            if url == self.issuer + "/oauth/introspect":
+                self.assertEqual(kwargs["auth"][0], "non1")
                 if self.claims is None:
                     raise httpx.ConnectError("offline")
                 return httpx.Response(200, json=self.claims, request=httpx.Request("POST",url))
@@ -63,20 +67,38 @@ class OAuthTests(Harness):
             self.claims = dict(initial, **change) if change else None
             self.assertEqual((await self.http.post("/mcp")).status_code,code)
 
-    async def test_expanded_keycloak_introspection(self):
-        import base64
-        import json
-        self.claims["aud"] = [self.url,"https://other.example/mcp"]
-        for aud, status in [("https://other.example/mcp",401),(self.claims["aud"],401),(self.url,200)]:
-            payload = json.dumps(dict(self.claims,aud=aud)).encode()
-            token = "header."+base64.urlsafe_b64encode(payload).decode().rstrip("=")+".signature"
-            if status==401:
-                r = await self.http.post("/mcp",headers={"Authorization":"Bearer "+token})
-                self.assertEqual(r.status_code,status)
-            else:
-                async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
-                    await self.connect(stack,token)
-                    await self.call("list_work")
+    async def test_ambiguous_audience_and_missing_claims(self):
+        self.http.headers["Authorization"] = "Bearer header.payload.signature"
+        self.claims["aud"] = [self.url, "https://other.example/mcp"]
+        self.assertEqual((await self.http.post("/mcp")).status_code, 401)
+        self.claims.pop("aud")
+        self.assertEqual((await self.http.post("/mcp")).status_code, 503)
+
+    async def test_public_client_cannot_follow(self):
+        async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
+            await self.connect(stack)
+            self.http.headers["x-workbench-page-call"] = "unique-page-call-1"
+            await self.call("create_work", self.values, "INVALID_PAGE_CALL")
+            self.http.headers["x-workbench-gateway-secret"] = "wrong"
+            await self.call("create_work", self.values, "INVALID_PAGE_CALL")
+            (self.f.path / "gateway").write_text("")
+            self.http.headers["x-workbench-gateway-secret"] = ""
+            await self.call("create_work", self.values, "INVALID_PAGE_CALL")
+            del self.http.headers["x-workbench-page-call"]
+            self.assertEqual((await self.call("list_work"))["total"], 0)
+
+    async def test_identity_changes_before_commit(self):
+        from non1_mcp.oauth import execute
+
+        async def switch(*args):
+            self.claims["sub"] = "sub-reader"
+            return await execute(*args)
+
+        async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
+            await self.connect(stack)
+            with patch("non1_mcp.oauth.execute", switch):
+                await self.call("create_work", self.values, "IDENTITY_CHANGED")
+            self.assertEqual((await self.call("list_work"))["total"], 0)
 
     async def test_work(self):
         async with self.app.router.lifespan_context(self.app), AsyncExitStack() as stack:
@@ -89,7 +111,7 @@ class OAuthTests(Harness):
         await self.call("get_work",{"work_id":row["id"]},"DEPARTMENT_ACCESS_DENIED")
         self.claims["sub"] = "sub-reader"
         await self.call("create_work",self.values,"ADMIN_REQUIRED")
-        self.claims.update(sub="sub-admin",scope="openid non1.read")
+        self.claims.update(sub="sub-admin",scope="non1.read")
         await self.call("create_work",self.values,"INSUFFICIENT_SCOPE")
         self.claims["scope"] += " non1.write"
         row = (await self.call("assign_work",dict(work_id=row["id"],employee="employee",
@@ -118,6 +140,7 @@ class OAuthTests(Harness):
             await self.connect(stack)
             browser = await stack.enter_async_context(httpx.AsyncClient(
                 base_url=self.origin,transport=httpx.ASGITransport(app=self.app),headers=headers))
+            self.http.headers["x-workbench-gateway-secret"] = "g"*40
             for i,mode in enumerate(("changed","disconnect","revoked","create","assign")):
                 page = "unique-page-call-"+str(i)
                 self.http.headers["x-workbench-page-call"] = page

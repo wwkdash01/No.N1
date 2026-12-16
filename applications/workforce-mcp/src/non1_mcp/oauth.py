@@ -1,9 +1,8 @@
-"""Keycloak protected resource hosted inside the workforce ASGI service."""
-import base64
-import json
+"""OAuth protected resource hosted inside the workforce ASGI service."""
+import hmac
 import time
 from contextlib import asynccontextmanager
-from urllib.parse import quote_plus, urlsplit
+from urllib.parse import urlsplit
 
 import httpx
 from mcp.server.lowlevel import Server
@@ -13,14 +12,14 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
-from dios_workforce.registry import check
+from dios_workforce.registry import RegistryError, check
 from dios_workforce.cli import load
 from . import work
 from .api import execute
 from .common import Denied, result
 from .server import NAME, VALIDATORS
 
-READ = {"openid", "non1.read"}
+READ = {"non1.read"}
 SCOPES = sorted(READ | {"non1.write", "non1.dispatch"})
 TOOLS = {t.name: t for t in work.TOOLS if t.annotations.readOnlyHint or t.name in {
     "non1_create_work", "non1_assign_work", "non1_dispatch_work"
@@ -42,48 +41,62 @@ class Resource:
               all(isinstance(c, str) and c for c in self.clients) and
               isinstance(self.follow, list) and set(self.follow) <= set(self.clients),
               "INVALID_MCP_CLIENTS")
+        self.endpoint = config["endpoint"]
+        oidc.validate_url(self.endpoint)
+        self.client_id = config["client_id"]
+        check(isinstance(self.client_id, str) and self.client_id.strip()
+              and ":" not in self.client_id, "INVALID_RESOURCE_CLIENT")
+        if self.follow:
+            self.gateway = config["follow_secret_file"]
+            check(len(load(self.gateway, private=True).strip()) >= 32, "INVALID_GATEWAY_SECRET")
         self.secret = config["client_secret_file"]
         check(load(self.secret, private=True).strip(), "MCP_SECRET_REQUIRED")
+
+    def trusted_gateway(self, client, proofs):
+        if client not in self.follow or len(proofs) != 1:
+            return False
+        try:
+            secret = load(self.gateway, private=True).strip()
+        except (OSError, RegistryError):
+            return False
+        return len(secret) >= 32 and hmac.compare_digest(proofs[0].encode(), secret)
 
     async def inspect(self, token):
         try:
             secret = load(self.secret, private=True).decode().strip()
+            if not secret:
+                raise Unavailable
             async with httpx.AsyncClient(trust_env=False, timeout=4) as client:
                 response = await client.post(
-                    self.oidc.issuer + "/protocol/openid-connect/token/introspect",
-                    auth=(quote_plus(self.url), quote_plus(secret)), data={"token": token},
+                    self.endpoint,
+                    auth=(self.client_id, secret), data={"token": token},
                 )
                 doc = response.raise_for_status().json()
                 if not isinstance(doc, dict):
                     raise Unavailable
-        except (httpx.HTTPError, ValueError, OSError):
+        except (httpx.HTTPError, ValueError, OSError, RegistryError):
             raise Unavailable from None
         audience = doc.get("aud")
         client = doc.get("client_id")
         expiry = doc.get("exp")
         sub = doc.get("sub")
-        # Keycloak can expand audience mappers again during introspection.
-        # Bind to the active token's original resource as well, never to the
-        # widened list alone. Opaque tokens must introspect to one resource.
-        if isinstance(audience, list) and len(audience)>1 and self.url in audience:
-            try:
-                _,payload,_ = token.split(".")
-                claims = json.loads(base64.urlsafe_b64decode(payload+"="*(-len(payload)%4)))
-                if not isinstance(claims,dict) or claims.get("sub")!=sub or claims.get("iss")!=self.oidc.issuer:
-                    raise Denied("INVALID_TOKEN",401)
-                audience = claims["aud"]
-            except (ValueError,KeyError):
-                raise Denied("INVALID_TOKEN",401) from None
-        if not (doc.get("active") is True and doc.get("iss") == self.oidc.issuer
+        if doc.get("active") is False:
+            raise Denied("INVALID_TOKEN", 401)
+        if not (doc.get("active") is True and isinstance(doc.get("iss"), str)
+                and isinstance(audience, (str, list)) and isinstance(client, str)
+                and isinstance(sub, str) and sub.strip() and type(expiry) in (int, float)
+                and isinstance(doc.get("scope"), str)):
+            raise Unavailable
+        if not (doc["iss"] == self.oidc.issuer
                 and (audience == self.url or audience == [self.url])
-                and type(expiry) in (int, float) and time.time() < expiry < float("inf")
-                and isinstance(sub, str) and sub and client in self.clients
-                and doc.get("azp", client) == client and doc.get("typ", "Bearer") == "Bearer"):
+                and time.time() < expiry < float("inf") and client in self.clients
+                and doc.get("token_type", "Bearer") == "Bearer"
+                and doc.get("azp", client) == client):
             raise Denied("INVALID_TOKEN", 401)
         operator = self.oidc.operator(sub)
         if not operator:
             raise Denied("ACCOUNT_NOT_AUTHORIZED", 403)
-        scopes = set(str(doc.get("scope", "")).split())
+        scopes = set(doc["scope"].split())
         if not READ <= scopes:
             raise Denied("INSUFFICIENT_SCOPE", 403)
         return operator["id"], sub, client, scopes
@@ -114,7 +127,8 @@ def install(app, oidc, config, follow):
                 if required not in scopes:
                     raise Denied("INSUFFICIENT_SCOPE", 403)
             pages = request.headers.getlist("x-workbench-page-call")
-            if pages and (client not in resource.follow or len(pages)!=1):
+            proofs = request.headers.getlist("x-workbench-gateway-secret")
+            if pages and (len(pages) != 1 or not resource.trusted_gateway(client, proofs)):
                 raise Denied("INVALID_PAGE_CALL")
             item = None
 
@@ -171,7 +185,7 @@ def install(app, oidc, config, follow):
                 if code != 503:
                     headers["WWW-Authenticate"] = (
                         f'Bearer resource_metadata="{oidc.public_url}{resource.metadata}", '
-                        f'scope="openid non1.read", error="{error}"')
+                        f'scope="non1.read", error="{error}"')
                 return await JSONResponse({"error": error}, code, headers)(scope, receive, send)
             await manager.handle_request(scope, receive, send)
 
