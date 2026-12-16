@@ -1,0 +1,131 @@
+{
+  "task": {
+    "version": 5,
+    "state": "awaiting_confirmation",
+    "artifacts": 2,
+    "attempts": 1,
+    "execution": "succeeded"
+  },
+  "service": {
+    "create": {
+      "http": 200,
+      "events": [
+        "RUN_STARTED",
+        "TEXT_MESSAGE_START",
+        "TEXT_MESSAGE_END",
+        "TOOL_CALL_START",
+        "TOOL_CALL_ARGS",
+        "TOOL_CALL_END",
+        "TOOL_CALL_RESULT",
+        "TEXT_MESSAGE_CONTENT",
+        "RUN_FINISHED"
+      ],
+      "terminal": true,
+      "closed": true,
+      "tools": [
+        "non1_create_work"
+      ],
+      "audit": [
+        [
+          "non1_create_work",
+          "succeeded"
+        ]
+      ],
+      "outcome": [
+        "success",
+        "completed"
+      ]
+    },
+    "assign": {
+      "http": 200,
+      "events": [
+        "RUN_STARTED",
+        "TEXT_MESSAGE_START",
+        "TEXT_MESSAGE_END",
+        "TOOL_CALL_START",
+        "TOOL_CALL_ARGS",
+        "TOOL_CALL_END",
+        "TOOL_CALL_RESULT",
+        "TEXT_MESSAGE_CONTENT",
+        "RUN_FINISHED"
+      ],
+      "terminal": true,
+      "closed": true,
+      "tools": [
+        "non1_assign_work"
+      ],
+      "audit": [
+        [
+          "non1_assign_work",
+          "succeeded"
+        ]
+      ],
+      "outcome": [
+        "success",
+        "completed"
+      ]
+    },
+    "reassign": {
+      "http": 200,
+      "events": [
+        "RUN_STARTED",
+        "TEXT_MESSAGE_START",
+        "TEXT_MESSAGE_END",
+        "TOOL_CALL_START",
+        "TOOL_CALL_ARGS",
+        "TOOL_CALL_END",
+        "TOOL_CALL_RESULT",
+        "TEXT_MESSAGE_CONTENT",
+        "RUN_FINISHED"
+      ],
+      "terminal": true,
+      "closed": true,
+      "tools": [
+        "non1_assign_work"
+      ],
+      "audit": [
+        [
+          "non1_assign_work",
+          "succeeded"
+        ]
+      ],
+      "outcome": [
+        "success",
+        "completed"
+      ]
+    },
+    "dispatch": {
+      "http": 200,
+      "events": [
+        "RUN_STARTED",
+        "TEXT_MESSAGE_START",
+        "TEXT_MESSAGE_END",
+        "TOOL_CALL_START",
+        "TOOL_CALL_ARGS",
+        "TOOL_CALL_END",
+        "TOOL_CALL_RESULT",
+        "TEXT_MESSAGE_CONTENT",
+        "RUN_FINISHED"
+      ],
+      "terminal": true,
+      "closed": true,
+      "tools": [
+        "non1_dispatch_work"
+      ],
+      "audit": [
+        [
+          "non1_dispatch_work",
+          "succeeded"
+        ]
+      ],
+      "outcome": [
+        "success",
+        "completed"
+      ]
+    }
+  },
+  "priorRecords": {
+    "employees": 1,
+    "work_items": 5
+  }
+}
