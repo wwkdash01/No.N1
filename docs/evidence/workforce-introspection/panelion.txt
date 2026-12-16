@@ -1,0 +1,12 @@
+PASS separate metadata
+PASS OIDC app login + JWKS
+PASS OIDC app2 SSO + JWKS
+PASS OIDC token not valid for resource
+PASS DCR public client
+PASS dios consent + PKCE + opaque token + introspection via SSO
+PASS non1 consent + PKCE + opaque token + introspection via SSO
+PASS non1 consent + PKCE + opaque token + introspection via OAuth login
+PASS wrong resource or login token rejected
+PASS wrong resource or login token rejected
+PASS SDK admin create
+PASS SDK reader denied write despite write scope, read allowed

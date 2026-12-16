@@ -1,0 +1,14 @@
+PASS separate metadata
+PASS OIDC app login + JWKS
+PASS OIDC app2 SSO + JWKS
+PASS OIDC token not valid for resource
+PASS DCR public client
+PASS non1 consent + PKCE + opaque token + introspection via SSO
+PASS userinfo without email
+login 302
+callback 303
+PASS native Web OIDC session by subject
+PASS SCIM disable resource token inactive
+session status 200
+PASS SCIM disable Web session rejected and cookie cleared
+PASS SCIM reenable does not revive old Web session
